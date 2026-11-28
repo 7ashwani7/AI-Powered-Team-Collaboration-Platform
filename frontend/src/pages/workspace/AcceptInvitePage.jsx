@@ -45,7 +45,7 @@ export function AcceptInvitePage() {
   return (
     <AuthLayout
       title="Workspace Invitation"
-      subtitle="Join an organization workspace on UnifiedOps."
+      subtitle="Join an organization workspace on Alpha."
     >
       {!isAuthenticated && !isBootstrapping ? (
         <div className="space-y-4">

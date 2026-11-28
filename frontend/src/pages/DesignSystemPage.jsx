@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { FolderKanban, Plus, Trash2 } from 'lucide-react';
 import {
+  AlphaBrand,
+  AlphaLogo,
   Badge,
   Button,
   Card,
@@ -55,6 +57,22 @@ export function DesignSystemPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card title="Alpha Brand Identity" subtitle="Geometric AlphaLogo and AlphaBrand lockups across UI sizes">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <AlphaLogo size="sm" />
+              <AlphaLogo size="md" />
+              <AlphaLogo size="lg" />
+              <AlphaLogo size="xl" />
+            </div>
+            <div className="flex flex-wrap items-center gap-6 pt-2 border-t border-borderDefault">
+              <AlphaBrand size="sm" />
+              <AlphaBrand size="md" />
+              <AlphaBrand size="lg" />
+            </div>
+          </div>
+        </Card>
+
         <Card title="Rectangular Action Buttons" subtitle="Strict rounded-md geometry with Lucide icons">
           <div className="flex flex-wrap items-center gap-2.5">
             <Button variant="primary" leftIcon={Plus} onClick={() => setModalOpen(true)}>

@@ -12,7 +12,6 @@ import {
   FileText,
   FolderKanban,
   GitPullRequest,
-  Layers,
   LayoutDashboard,
   ListChecks,
   LogOut,
@@ -25,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button.jsx';
+import { AlphaBrand, AlphaLogo } from '../components/brand/index.js';
 import { ThemeSwitcher } from '../components/ui/ThemeSwitcher.jsx';
 import { UserAvatar } from '../components/ui/UserAvatar.jsx';
 import { WorkspaceSwitcher } from '../components/workspace/WorkspaceSwitcher.jsx';
@@ -40,7 +40,7 @@ import { authService } from '../services/authService.js';
  */
 export function AppShellLayout({
   navGroups: providedNavGroups = null,
-  pageTitle = 'UnifiedOps Workspace',
+  pageTitle = 'Alpha Workspace',
   headerActions = null,
   children,
 }) {
@@ -117,14 +117,9 @@ export function AppShellLayout({
   const renderNavContent = (isMobile = false) => (
     <div className="flex flex-col h-full bg-surface border-r border-borderDefault">
       <div className="h-14 flex items-center justify-between px-3.5 border-b border-borderDefault shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="h-8 w-8 rounded-md bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0">
-            <Layers className="h-4 w-4" aria-hidden="true" />
-          </span>
-          {(!collapsed || isMobile) && (
-            <span className="font-semibold text-sm text-textPrimary truncate">UnifiedOps</span>
-          )}
-        </div>
+        <Link to="/" className="min-w-0 flex items-center">
+          <AlphaBrand size="md" collapsed={collapsed && !isMobile} />
+        </Link>
 
         {isMobile ? (
           <button
@@ -250,6 +245,9 @@ export function AppShellLayout({
             >
               <Menu className="h-4 w-4" />
             </button>
+            <Link to="/" className="lg:hidden shrink-0" aria-label="Alpha home">
+              <AlphaLogo size="sm" decorative />
+            </Link>
             <h1 className="text-base font-semibold text-textPrimary truncate">
               {activeWorkspace ? `${activeWorkspace.name}` : pageTitle}
             </h1>
@@ -288,7 +286,7 @@ export function AppShellLayout({
         </main>
 
         <footer className="px-6 py-3 border-t border-borderDefault bg-surface text-xs text-textMuted flex flex-wrap items-center justify-between gap-2">
-          <span>UnifiedOps Enterprise Collaboration Platform</span>
+          <span>Alpha · Enterprise Collaboration Platform</span>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="hover:text-textPrimary transition-colors">
               Privacy Policy

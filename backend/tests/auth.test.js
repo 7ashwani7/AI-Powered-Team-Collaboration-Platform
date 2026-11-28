@@ -47,7 +47,7 @@ describe('Phase 06 Authentication, Sessions & RBAC', () => {
     expect(res.body.data.user.email).toBe(validUser.email);
     expect(res.body.data.user.isEmailVerified).toBe(false);
     expect(res.body.data.accessToken).toBeTruthy();
-    expect(res.headers['set-cookie']?.[0]).toContain('unifiedops_rt=');
+    expect(res.headers['set-cookie']?.[0]).toContain('alpha_rt=');
 
     const outbox = getTestOutbox();
     expect(outbox).toHaveLength(1);

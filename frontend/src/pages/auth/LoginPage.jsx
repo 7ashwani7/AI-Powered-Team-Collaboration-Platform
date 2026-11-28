@@ -39,7 +39,7 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login({ email: email.trim(), password });
-      addToast({ title: 'Signed in', message: 'Welcome back to UnifiedOps.', variant: 'success' });
+      addToast({ title: 'Signed in', message: 'Welcome back to Alpha.', variant: 'success' });
       const redirectTo = location.state?.from?.pathname || '/';
       navigate(redirectTo, { replace: true });
     } catch (err) {

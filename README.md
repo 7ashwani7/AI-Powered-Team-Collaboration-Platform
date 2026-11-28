@@ -1,4 +1,4 @@
-# AI-Powered Team Collaboration Platform (UnifiedOps)
+# AI-Powered Team Collaboration Platform (Alpha)
 
 An enterprise-grade multi-tenant project management and team collaboration platform architected for ~500 teams within one unified workspace. Built with React (pure JavaScript/JSX), Tailwind CSS (complete Light & Dark themes), Node.js, Express, MongoDB, Socket.IO, configurable backend AI providers with human approval workflows, and live Recharts analytics.
 

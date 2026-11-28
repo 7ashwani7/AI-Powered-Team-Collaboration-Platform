@@ -3,7 +3,7 @@ import { sendSuccess } from '../utils/apiResponse.js';
 import { parseDurationMs } from '../utils/crypto.js';
 import * as authService from '../services/authService.js';
 
-const REFRESH_COOKIE_NAME = 'unifiedops_rt';
+const REFRESH_COOKIE_NAME = 'alpha_rt';
 
 function getRequestMeta(req) {
   return {

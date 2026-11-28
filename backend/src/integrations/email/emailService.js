@@ -84,7 +84,7 @@ export async function sendVerificationEmail({ to, name, token }) {
 
   return sendEmail({
     to,
-    subject: 'Verify your UnifiedOps email address',
+    subject: 'Verify your Alpha email address',
     text: `Hello ${name},\n\nVerify your email by opening this link (valid for 24 hours):\n${verifyUrl}\n`,
     html: `<p>Hello ${name},</p><p>Verify your email by opening this link (valid for 24 hours):</p><p><a href="${verifyUrl}">Verify Email Address</a></p>`,
     meta: { type: 'email_verification', token, verifyUrl },
@@ -97,7 +97,7 @@ export async function sendPasswordResetEmail({ to, name, token }) {
 
   return sendEmail({
     to,
-    subject: 'Reset your UnifiedOps password',
+    subject: 'Reset your Alpha password',
     text: `Hello ${name},\n\nReset your password using this link (valid for 1 hour):\n${resetUrl}\n\nIf you did not request this, ignore this message.`,
     html: `<p>Hello ${name},</p><p>Reset your password using this link (valid for 1 hour):</p><p><a href="${resetUrl}">Reset Password</a></p><p>If you did not request this, ignore this message.</p>`,
     meta: { type: 'password_reset', token, resetUrl },
@@ -110,7 +110,7 @@ export async function sendWorkspaceInvitationEmail({ to, workspaceName, inviterN
 
   return sendEmail({
     to,
-    subject: `Invitation to join ${workspaceName} on UnifiedOps`,
+    subject: `Invitation to join ${workspaceName} on Alpha`,
     text: `${inviterName} invited you to join "${workspaceName}" as ${role}.\n\nAccept invitation (valid for 7 days):\n${inviteUrl}\n`,
     html: `<p><strong>${inviterName}</strong> invited you to join <strong>${workspaceName}</strong> as <code>${role}</code>.</p><p><a href="${inviteUrl}">Accept Workspace Invitation</a></p>`,
     meta: { type: 'workspace_invitation', token, inviteUrl, workspaceName, role },

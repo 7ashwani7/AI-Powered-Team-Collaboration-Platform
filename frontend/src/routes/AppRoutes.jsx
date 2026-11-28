@@ -136,7 +136,7 @@ export function AppRoutes() {
             <Route path="/onboarding/workspace" element={<WorkspaceOnboardingPage />} />
 
             <Route element={<WorkspaceRequiredRoute />}>
-              <Route element={<AppShellLayout pageTitle="UnifiedOps Platform" />}>
+              <Route element={<AppShellLayout pageTitle="Alpha Platform" />}>
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/system-status" element={<FoundationStatusPage />} />
                 <Route path="/teams" element={<TeamsDirectoryPage />} />

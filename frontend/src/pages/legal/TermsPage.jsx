@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, FileCheck2, Layers } from 'lucide-react';
+import { ArrowLeft, FileCheck2 } from 'lucide-react';
+import { AlphaBrand } from '../../components/brand/index.js';
 import { ThemeSwitcher } from '../../components/ui/ThemeSwitcher.jsx';
 
 export function TermsPage() {
   return (
     <div className="min-h-screen bg-canvas text-textPrimary flex flex-col">
       <header className="flex items-center justify-between px-6 py-4 border-b border-borderDefault bg-surface">
-        <Link to="/" className="inline-flex items-center gap-2.5 font-semibold text-sm text-textPrimary">
-          <span className="h-8 w-8 rounded-md bg-[var(--accent-primary)] text-white flex items-center justify-center">
-            <Layers className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span>UnifiedOps</span>
+        <Link to="/" className="inline-flex items-center">
+          <AlphaBrand size="md" />
         </Link>
         <div className="flex items-center gap-3">
           <Link

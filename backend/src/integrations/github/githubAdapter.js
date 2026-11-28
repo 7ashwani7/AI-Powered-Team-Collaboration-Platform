@@ -13,7 +13,7 @@ async function githubFetch(url, accessToken) {
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${accessToken}`,
-      'User-Agent': 'UnifiedOps-Platform',
+      'User-Agent': 'Alpha-Platform',
       'X-GitHub-Api-Version': '2022-11-28',
     },
   });

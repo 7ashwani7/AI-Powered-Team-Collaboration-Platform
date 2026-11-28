@@ -30,7 +30,7 @@ const envSchema = z.object({
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
   SMTP_USER: z.string().optional().default(''),
   SMTP_PASS: z.string().optional().default(''),
-  EMAIL_FROM: z.string().default('noreply@unifiedops.local'),
+  EMAIL_FROM: z.string().default('noreply@alpha.local'),
   UPLOAD_MAX_SIZE_MB: z.coerce.number().int().min(1).max(50).default(10),
   UPLOAD_DIR: z.string().default('./uploads'),
 });
