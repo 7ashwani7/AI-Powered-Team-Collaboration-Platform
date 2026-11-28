@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { useWorkspace } from '../hooks/useWorkspace.js';
 
 function AuthLoadingScreen() {
   return (
@@ -40,6 +41,20 @@ export function PublicOnlyRoute({ children }) {
   if (isAuthenticated) {
     const redirectTo = location.state?.from?.pathname || '/';
     return <Navigate to={redirectTo} replace />;
+  }
+
+  return children || <Outlet />;
+}
+
+export function WorkspaceRequiredRoute({ children }) {
+  const { workspaces, loadingWorkspaces } = useWorkspace();
+
+  if (loadingWorkspaces) {
+    return <AuthLoadingScreen />;
+  }
+
+  if (workspaces.length === 0) {
+    return <Navigate to="/onboarding/workspace" replace />;
   }
 
   return children || <Outlet />;

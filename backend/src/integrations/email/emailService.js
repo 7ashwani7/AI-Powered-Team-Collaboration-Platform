@@ -104,6 +104,19 @@ export async function sendPasswordResetEmail({ to, name, token }) {
   });
 }
 
+export async function sendWorkspaceInvitationEmail({ to, workspaceName, inviterName, role, token }) {
+  const origin = env.CLIENT_ORIGINS[0] || 'http://localhost:5173';
+  const inviteUrl = `${origin}/invitations/accept?token=${encodeURIComponent(token)}`;
+
+  return sendEmail({
+    to,
+    subject: `Invitation to join ${workspaceName} on UnifiedOps`,
+    text: `${inviterName} invited you to join "${workspaceName}" as ${role}.\n\nAccept invitation (valid for 7 days):\n${inviteUrl}\n`,
+    html: `<p><strong>${inviterName}</strong> invited you to join <strong>${workspaceName}</strong> as <code>${role}</code>.</p><p><a href="${inviteUrl}">Accept Workspace Invitation</a></p>`,
+    meta: { type: 'workspace_invitation', token, inviteUrl, workspaceName, role },
+  });
+}
+
 export function getTestOutbox() {
   return [...devOutbox];
 }

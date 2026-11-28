@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -9,38 +9,27 @@ import {
   MailWarning,
   Menu,
   Palette,
+  Settings,
   ShieldCheck,
+  Users,
   X,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button.jsx';
 import { ThemeSwitcher } from '../components/ui/ThemeSwitcher.jsx';
 import { UserAvatar } from '../components/ui/UserAvatar.jsx';
+import { WorkspaceSwitcher } from '../components/workspace/WorkspaceSwitcher.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import { useWorkspace } from '../hooks/useWorkspace.js';
 import { authService } from '../services/authService.js';
-
-const DEFAULT_NAV_GROUPS = [
-  {
-    label: 'PLATFORM',
-    items: [
-      { to: '/', label: 'Platform Status', icon: Activity, end: true },
-      { to: '/design-system', label: 'UI Design System', icon: Palette },
-    ],
-  },
-  {
-    label: 'ACCOUNT',
-    items: [{ to: '/settings/security', label: 'Security & Sessions', icon: ShieldCheck }],
-  },
-];
 
 /**
  * Responsive enterprise SaaS application shell supporting Light/Dark modes,
- * collapsible desktop sidebar, mobile drawer navigation, and authenticated session controls.
+ * workspace switching, collapsible sidebar, mobile drawer, and authenticated session controls.
  */
 export function AppShellLayout({
-  navGroups = DEFAULT_NAV_GROUPS,
+  navGroups: providedNavGroups = null,
   pageTitle = 'UnifiedOps Workspace',
-  workspaceSlot = null,
   headerActions = null,
   children,
 }) {
@@ -49,8 +38,35 @@ export function AppShellLayout({
   const [resendingVerification, setResendingVerification] = useState(false);
 
   const { user, logout } = useAuth();
+  const { activeWorkspace, isOwnerOrAdmin } = useWorkspace();
   const { addToast } = useToast();
   const navigate = useNavigate();
+
+  const navGroups = useMemo(() => {
+    if (providedNavGroups) return providedNavGroups;
+
+    const groups = [
+      {
+        label: 'WORKSPACE',
+        items: [
+          { to: '/', label: 'Platform Status', icon: Activity, end: true },
+          { to: '/teams', label: 'Teams', icon: Users },
+          { to: '/design-system', label: 'UI Design System', icon: Palette },
+        ],
+      },
+      {
+        label: 'SETTINGS',
+        items: [
+          ...(isOwnerOrAdmin
+            ? [{ to: '/settings/workspace', label: 'Workspace Settings', icon: Settings }]
+            : []),
+          { to: '/settings/security', label: 'Security & Sessions', icon: ShieldCheck },
+        ],
+      },
+    ];
+
+    return groups;
+  }, [isOwnerOrAdmin, providedNavGroups]);
 
   const handleLogout = async () => {
     await logout();
@@ -110,8 +126,10 @@ export function AppShellLayout({
         )}
       </div>
 
-      {workspaceSlot && (!collapsed || isMobile) ? (
-        <div className="p-3 border-b border-borderDefault">{workspaceSlot}</div>
+      {!collapsed || isMobile ? (
+        <div className="p-3 border-b border-borderDefault">
+          <WorkspaceSwitcher />
+        </div>
       ) : null}
 
       <nav aria-label="Primary navigation" className="flex-1 overflow-y-auto p-2.5 space-y-5">
@@ -211,7 +229,9 @@ export function AppShellLayout({
             >
               <Menu className="h-4 w-4" />
             </button>
-            <h1 className="text-base font-semibold text-textPrimary truncate">{pageTitle}</h1>
+            <h1 className="text-base font-semibold text-textPrimary truncate">
+              {activeWorkspace ? `${activeWorkspace.name}` : pageTitle}
+            </h1>
           </div>
 
           <div className="flex items-center gap-2">

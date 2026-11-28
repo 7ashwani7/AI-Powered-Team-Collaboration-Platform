@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { AppShellLayout } from '../layouts/AppShellLayout.jsx';
-import { ProtectedRoute, PublicOnlyRoute } from './RouteGuards.jsx';
+import { ProtectedRoute, PublicOnlyRoute, WorkspaceRequiredRoute } from './RouteGuards.jsx';
 
 const FoundationStatusPage = lazy(() =>
   import('../pages/FoundationStatusPage.jsx').then((m) => ({ default: m.FoundationStatusPage }))
@@ -33,6 +33,25 @@ const SecuritySettingsPage = lazy(() =>
     default: m.SecuritySettingsPage,
   }))
 );
+const WorkspaceOnboardingPage = lazy(() =>
+  import('../pages/workspace/WorkspaceOnboardingPage.jsx').then((m) => ({
+    default: m.WorkspaceOnboardingPage,
+  }))
+);
+const AcceptInvitePage = lazy(() =>
+  import('../pages/workspace/AcceptInvitePage.jsx').then((m) => ({ default: m.AcceptInvitePage }))
+);
+const WorkspaceSettingsPage = lazy(() =>
+  import('../pages/workspace/WorkspaceSettingsPage.jsx').then((m) => ({
+    default: m.WorkspaceSettingsPage,
+  }))
+);
+const TeamsDirectoryPage = lazy(() =>
+  import('../pages/teams/TeamsDirectoryPage.jsx').then((m) => ({ default: m.TeamsDirectoryPage }))
+);
+const TeamDetailPage = lazy(() =>
+  import('../pages/teams/TeamDetailPage.jsx').then((m) => ({ default: m.TeamDetailPage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -60,13 +79,21 @@ export function AppRoutes() {
           </Route>
 
           <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/invitations/accept" element={<AcceptInvitePage />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route element={<AppShellLayout pageTitle="UnifiedOps Platform" />}>
-              <Route path="/" element={<FoundationStatusPage />} />
-              <Route path="/design-system" element={<DesignSystemPage />} />
-              <Route path="/settings/security" element={<SecuritySettingsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
+            <Route path="/onboarding/workspace" element={<WorkspaceOnboardingPage />} />
+
+            <Route element={<WorkspaceRequiredRoute />}>
+              <Route element={<AppShellLayout pageTitle="UnifiedOps Platform" />}>
+                <Route path="/" element={<FoundationStatusPage />} />
+                <Route path="/teams" element={<TeamsDirectoryPage />} />
+                <Route path="/teams/:teamId" element={<TeamDetailPage />} />
+                <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />
+                <Route path="/settings/security" element={<SecuritySettingsPage />} />
+                <Route path="/design-system" element={<DesignSystemPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
             </Route>
           </Route>
         </Routes>

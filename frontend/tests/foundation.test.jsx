@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '../src/contexts/ThemeContext.jsx';
 import { ToastProvider } from '../src/contexts/ToastContext.jsx';
 import { AuthContext } from '../src/hooks/useAuth.js';
+import { WorkspaceContext } from '../src/hooks/useWorkspace.js';
 import { Button, EmptyState, ThemeSwitcher } from '../src/components/ui/index.js';
 import { AppShellLayout } from '../src/layouts/AppShellLayout.jsx';
 
@@ -23,6 +24,21 @@ const mockAuthValue = {
   refreshSession: vi.fn(),
   updateUserState: vi.fn(),
   setAccessToken: vi.fn(),
+};
+
+const mockWorkspaceValue = {
+  workspaces: [{ id: 'w1', name: 'Acme Corp', role: 'owner' }],
+  activeWorkspace: { id: 'w1', name: 'Acme Corp', role: 'owner', settings: {} },
+  workspaceRole: 'owner',
+  teamRoles: {},
+  loadingWorkspaces: false,
+  isOwnerOrAdmin: true,
+  canCreateTeam: true,
+  canManageTeam: () => true,
+  switchWorkspace: vi.fn(),
+  createWorkspace: vi.fn(),
+  refreshWorkspaces: vi.fn(),
+  refreshCurrentWorkspace: vi.fn(),
 };
 
 describe('Frontend Phase 05 Foundation', () => {
@@ -86,16 +102,18 @@ describe('Frontend Phase 05 Foundation', () => {
         <ThemeProvider>
           <ToastProvider>
             <AuthContext.Provider value={mockAuthValue}>
-              <AppShellLayout pageTitle="Foundation Shell">
-                <div>Main Workspace Content</div>
-              </AppShellLayout>
+              <WorkspaceContext.Provider value={mockWorkspaceValue}>
+                <AppShellLayout pageTitle="Foundation Shell">
+                  <div>Main Workspace Content</div>
+                </AppShellLayout>
+              </WorkspaceContext.Provider>
             </AuthContext.Provider>
           </ToastProvider>
         </ThemeProvider>
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Foundation Shell')).toBeInTheDocument();
+    expect(screen.getAllByText('Acme Corp').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Main Workspace Content')).toBeInTheDocument();
 
     const collapseBtn = screen.getByRole('button', { name: /collapse sidebar/i });
