@@ -43,3 +43,11 @@ if (typeof globalThis.localStorage?.getItem !== 'function') {
     writable: true,
   });
 }
+
+if (!globalThis.ResizeObserver) {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}

@@ -11,6 +11,7 @@ import documentRoutes from './documentRoutes.js';
 import githubRoutes from './githubRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
 import aiRoutes from './aiRoutes.js';
+import analyticsRoutes from './analyticsRoutes.js';
 
 const router = Router();
 
@@ -26,5 +27,6 @@ router.use('/', documentRoutes);
 router.use('/integrations/github', githubRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/ai', aiRoutes);
+router.use('/analytics', analyticsRoutes);
 
 export default router;

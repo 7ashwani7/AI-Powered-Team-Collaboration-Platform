@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  BarChart3,
   Bell,
   CalendarClock,
   CheckSquare,
@@ -66,6 +67,7 @@ export function AppShellLayout({
           { to: '/meetings', label: 'Meetings', icon: CalendarClock },
           { to: '/documents', label: 'Documents', icon: FileText },
           { to: '/code-activity', label: 'Code Activity', icon: GitPullRequest },
+          { to: '/analytics', label: 'Analytics', icon: BarChart3 },
           { to: '/notifications', label: 'Notifications', icon: Bell },
           { to: '/ai-assistant', label: 'AI Assistant', icon: Cpu },
           { to: '/ai-recommendations', label: 'AI Approvals', icon: ListChecks },

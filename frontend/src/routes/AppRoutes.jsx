@@ -92,6 +92,9 @@ const AIRecommendationsPage = lazy(() =>
     default: m.AIRecommendationsPage,
   }))
 );
+const AnalyticsPage = lazy(() =>
+  import('../pages/analytics/AnalyticsPage.jsx').then((m) => ({ default: m.AnalyticsPage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -138,6 +141,7 @@ export function AppRoutes() {
                 <Route path="/documents" element={<DocumentsPage />} />
                 <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
                 <Route path="/code-activity" element={<CodeActivityPage />} />
+                <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/ai-assistant" element={<AIAssistantPage />} />
                 <Route path="/ai-recommendations" element={<AIRecommendationsPage />} />
