@@ -119,3 +119,23 @@ export const systemService = {
   getReadiness: (signal) =>
     apiRequest('/ready', { signal, skipWorkspace: true, skipAuthRefresh: true }),
 };
+
+export async function apiBlobRequest(path) {
+  const headers = {};
+  const token = accessTokenGetter();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const workspaceId = workspaceIdGetter();
+  if (workspaceId) headers['X-Workspace-Id'] = workspaceId;
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'GET',
+    headers,
+    credentials: 'include',
+  });
+  if (!response.ok) {
+    throw new ApiClientError(`Download failed with status ${response.status}`, {
+      status: response.status,
+    });
+  }
+  return response.blob();
+}

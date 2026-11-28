@@ -7,7 +7,9 @@ import { WorkspaceContext } from '../src/hooks/useWorkspace.js';
 import { ProjectsListPage } from '../src/pages/projects/ProjectsListPage.jsx';
 import { ProjectDetailPage } from '../src/pages/projects/ProjectDetailPage.jsx';
 import { projectService } from '../src/services/projectService.js';
+import { taskService } from '../src/services/taskService.js';
 import { teamService } from '../src/services/teamService.js';
+import { workspaceService } from '../src/services/workspaceService.js';
 
 function renderProjectUI(ui, initialEntries = ['/projects']) {
   return render(
@@ -96,6 +98,12 @@ describe('Frontend Phase 09 Project Management UI', () => {
     const teamSpy = vi.spyOn(teamService, 'listTeams').mockResolvedValue({
       data: { teams: [{ id: 't1', name: 'Checkout', code: 'CHK' }] },
     });
+    const taskSpy = vi.spyOn(taskService, 'listTasks').mockResolvedValue({
+      data: { tasks: [] },
+    });
+    const memSpy = vi.spyOn(workspaceService, 'listMembers').mockResolvedValue({
+      data: { members: [] },
+    });
 
     renderProjectUI(
       <Routes>
@@ -115,5 +123,7 @@ describe('Frontend Phase 09 Project Management UI', () => {
 
     getSpy.mockRestore();
     teamSpy.mockRestore();
+    taskSpy.mockRestore();
+    memSpy.mockRestore();
   });
 });

@@ -6,6 +6,9 @@ import {
   ArrowLeft,
   Calendar,
   Edit3,
+  LayoutGrid,
+  List,
+  Plus,
   Users,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -14,6 +17,7 @@ import {
   Button,
   Card,
   ConfirmDialog,
+  EmptyState,
   ErrorBanner,
   Input,
   Modal,
@@ -21,9 +25,17 @@ import {
   Skeleton,
   Textarea,
 } from '../../components/ui/index.js';
+import { CreateTaskModal } from '../../components/tasks/CreateTaskModal.jsx';
+import { TaskBoardView } from '../../components/tasks/TaskBoardView.jsx';
+import { TaskCalendarView } from '../../components/tasks/TaskCalendarView.jsx';
+import { TaskDetailModal } from '../../components/tasks/TaskDetailModal.jsx';
+import { TaskListView } from '../../components/tasks/TaskListView.jsx';
 import { useToast } from '../../hooks/useToast.js';
+import { useWorkspace } from '../../hooks/useWorkspace.js';
 import { projectService } from '../../services/projectService.js';
+import { taskService } from '../../services/taskService.js';
 import { teamService } from '../../services/teamService.js';
+import { workspaceService } from '../../services/workspaceService.js';
 
 const STATUS_BADGES = {
   planning: 'neutral',
@@ -36,13 +48,20 @@ const STATUS_BADGES = {
 
 export function ProjectDetailPage() {
   const { projectId } = useParams();
+  const { workspaceRole } = useWorkspace();
   const { addToast } = useToast();
 
   const [data, setData] = useState(null);
   const [teams, setTeams] = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('overview');
+  const [taskView, setTaskView] = useState('board');
+
+  const [createTaskOpen, setCreateTaskOpen] = useState(false);
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
 
   const [editOpen, setEditOpen] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -63,12 +82,18 @@ export function ProjectDetailPage() {
     setLoading(true);
     setError('');
     try {
-      const [projRes, teamsRes] = await Promise.all([
+      const [projRes, teamsRes, tasksRes, membersRes] = await Promise.all([
         projectService.getProject(projectId),
         teamService.listTeams({ page: 1, limit: 100 }),
+        taskService.listTasks({ projectId, limit: 100 }),
+        workspaceRole !== 'guest'
+          ? workspaceService.listMembers({ page: 1, limit: 100 })
+          : Promise.resolve({ data: { members: [] } }),
       ]);
       setData(projRes.data);
       setTeams(teamsRes.data?.teams || []);
+      setTasks(tasksRes.data?.tasks || []);
+      setMembers(membersRes.data?.members || []);
       const p = projRes.data.project;
       setEditForm({
         name: p.name,
@@ -84,11 +109,22 @@ export function ProjectDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [projectId]);
+  }, [projectId, workspaceRole]);
 
   useEffect(() => {
     loadProject();
   }, [loadProject]);
+
+  const handleTaskStatusChange = async (taskId, nextStatus) => {
+    setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: nextStatus } : t)));
+    try {
+      await taskService.updateTask(taskId, { status: nextStatus });
+      loadProject();
+    } catch (err) {
+      addToast({ title: 'Status update failed', message: err.message, variant: 'error' });
+      loadProject();
+    }
+  };
 
   const handleSaveEdit = async (event) => {
     event.preventDefault();
@@ -189,9 +225,14 @@ export function ProjectDetailPage() {
 
         <div className="flex items-center gap-2">
           {permissions.canEdit && !isArchived ? (
-            <Button variant="outline" leftIcon={Edit3} onClick={() => setEditOpen(true)}>
-              Edit Project
-            </Button>
+            <>
+              <Button variant="primary" leftIcon={Plus} onClick={() => setCreateTaskOpen(true)}>
+                New Task
+              </Button>
+              <Button variant="outline" leftIcon={Edit3} onClick={() => setEditOpen(true)}>
+                Edit Project
+              </Button>
+            </>
           ) : null}
           {permissions.canArchive ? (
             <Button
@@ -208,6 +249,7 @@ export function ProjectDetailPage() {
       <div className="border-b border-borderDefault flex gap-6 text-sm">
         {[
           { key: 'overview', label: 'Overview' },
+          { key: 'tasks', label: `Tasks (${tasks.length})` },
           { key: 'activity', label: `Activity Timeline (${activity.length})` },
         ].map((tab) => (
           <button
@@ -263,9 +305,7 @@ export function ProjectDetailPage() {
                   <p className="text-textMuted">Target Deadline</p>
                   <p className="font-medium text-textPrimary mt-0.5 inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5 text-textMuted" />
-                    {project.dueDate
-                      ? new Date(project.dueDate).toLocaleDateString()
-                      : 'Not set'}
+                    {project.dueDate ? new Date(project.dueDate).toLocaleDateString() : 'Not set'}
                   </p>
                 </div>
               </div>
@@ -294,6 +334,58 @@ export function ProjectDetailPage() {
             )}
           </Card>
         </div>
+      ) : activeTab === 'tasks' ? (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex rounded-md border border-borderDefault bg-subtle p-0.5 gap-0.5">
+              {[
+                { key: 'board', label: 'Board', icon: LayoutGrid },
+                { key: 'list', label: 'List', icon: List },
+                { key: 'calendar', label: 'Calendar', icon: Calendar },
+              ].map(({ key, label, icon: Icon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setTaskView(key)}
+                  className={[
+                    'inline-flex items-center gap-1.5 px-3 h-8 text-xs font-medium rounded transition-colors',
+                    taskView === key
+                      ? 'bg-surface text-textPrimary shadow-sm border border-borderDefault'
+                      : 'text-textMuted hover:text-textPrimary',
+                  ].join(' ')}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {tasks.length === 0 ? (
+            <EmptyState
+              title="No tasks in this project yet"
+              description="Create tasks to track progress on Kanban, List, and Calendar views."
+              actionLabel={permissions.canEdit && !isArchived ? 'Create Task' : ''}
+              onAction={
+                permissions.canEdit && !isArchived ? () => setCreateTaskOpen(true) : null
+              }
+            />
+          ) : taskView === 'board' ? (
+            <TaskBoardView
+              tasks={tasks}
+              onSelectTask={(id) => setSelectedTaskId(id)}
+              onStatusChange={handleTaskStatusChange}
+            />
+          ) : taskView === 'list' ? (
+            <TaskListView
+              tasks={tasks}
+              onSelectTask={(id) => setSelectedTaskId(id)}
+              onStatusChange={handleTaskStatusChange}
+            />
+          ) : (
+            <TaskCalendarView tasks={tasks} onSelectTask={(id) => setSelectedTaskId(id)} />
+          )}
+        </div>
       ) : (
         <Card title="Project Activity Timeline">
           {activity.length === 0 ? (
@@ -315,6 +407,25 @@ export function ProjectDetailPage() {
           )}
         </Card>
       )}
+
+      <CreateTaskModal
+        isOpen={createTaskOpen}
+        onClose={() => setCreateTaskOpen(false)}
+        projects={[project]}
+        members={members}
+        defaultProjectId={project.id}
+        onCreated={loadProject}
+      />
+
+      <TaskDetailModal
+        taskId={selectedTaskId}
+        isOpen={Boolean(selectedTaskId)}
+        onClose={() => setSelectedTaskId(null)}
+        allTasks={tasks}
+        members={members}
+        onUpdated={loadProject}
+        onDeleted={loadProject}
+      />
 
       <Modal
         isOpen={editOpen}

@@ -61,6 +61,9 @@ const ProjectsListPage = lazy(() =>
 const ProjectDetailPage = lazy(() =>
   import('../pages/projects/ProjectDetailPage.jsx').then((m) => ({ default: m.ProjectDetailPage }))
 );
+const TasksWorkspacePage = lazy(() =>
+  import('../pages/tasks/TasksWorkspacePage.jsx').then((m) => ({ default: m.TasksWorkspacePage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -101,6 +104,7 @@ export function AppRoutes() {
                 <Route path="/teams/:teamId" element={<TeamDetailPage />} />
                 <Route path="/projects" element={<ProjectsListPage />} />
                 <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+                <Route path="/tasks" element={<TasksWorkspacePage />} />
                 <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />
                 <Route path="/settings/security" element={<SecuritySettingsPage />} />
                 <Route path="/design-system" element={<DesignSystemPage />} />

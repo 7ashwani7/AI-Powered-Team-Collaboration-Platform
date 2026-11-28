@@ -18,8 +18,8 @@
 | **07** | Workspace and Team Management | `COMPLETED` | Workspace & Team CRUD, invites, switching | Multi-tenant workspaces, invitations, role management, workspace switching, ~500-team paginated directory, and 28 passing tests verified and pushed on 2026-11-28. |
 | **08** | Main Dashboard | `COMPLETED` | Real-data workspace dashboard | Real-data workspace overview, recent projects, my tasks, upcoming deadlines, activity, notifications, health summary, AI insights, and 32 passing tests verified and pushed on 2026-11-28. |
 | **09** | Project Management | `COMPLETED` | Project CRUD, teams, progress, timeline | Project CRUD, multi-team assignments, visibility ACLs, deadlines, archive/restore, computed progress, activity timeline, and 36 passing tests verified and pushed on 2026-11-28. |
-| **10** | Task Management | `NOT STARTED` | Kanban, List, Calendar, subtasks, deps, comments | Ready to begin automatically. |
-| **11** | Meeting Management | `NOT STARTED` | Scheduling, agendas, notes, action items | — |
+| **10** | Task Management | `COMPLETED` | Kanban, List, Calendar, subtasks, deps, comments | Kanban/List/Calendar views, subtasks, cycle-checked dependencies, comments, validated attachments, project progress sync, and 41 passing tests verified and pushed on 2026-11-28. |
+| **11** | Meeting Management | `NOT STARTED` | Scheduling, agendas, notes, action items | Ready to begin automatically. |
 | **12** | Document Management | `NOT STARTED` | Folders, docs, ACL sharing, versions, search | — |
 | **13** | GitHub Integration | `NOT STARTED` | OAuth, repo sync, webhooks, task linking | — |
 | **14** | Notifications and Real-Time Features | `NOT STARTED` | Socket.IO engine, notifications, prefs | — |

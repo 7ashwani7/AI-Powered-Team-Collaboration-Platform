@@ -5,6 +5,7 @@ import workspaceRoutes from './workspaceRoutes.js';
 import teamRoutes from './teamRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
 import projectRoutes from './projectRoutes.js';
+import taskRoutes from './taskRoutes.js';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use('/workspaces', workspaceRoutes);
 router.use('/teams', teamRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/projects', projectRoutes);
+router.use('/tasks', taskRoutes);
 
 export default router;

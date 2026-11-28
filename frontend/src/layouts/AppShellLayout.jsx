@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  CheckSquare,
   ChevronLeft,
   ChevronRight,
   FolderKanban,
@@ -54,6 +55,7 @@ export function AppShellLayout({
           { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
           { to: '/teams', label: 'Teams', icon: Users },
           { to: '/projects', label: 'Projects', icon: FolderKanban },
+          { to: '/tasks', label: 'Tasks', icon: CheckSquare },
         ],
       },
       {
