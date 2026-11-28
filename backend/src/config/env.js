@@ -13,6 +13,13 @@ const envSchema = z.object({
   JWT_REFRESH_SECRET: z.string().optional().default(''),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   INTEGRATION_ENCRYPTION_KEY: z.string().optional().default(''),
+  GITHUB_CLIENT_ID: z.string().optional().default(''),
+  GITHUB_CLIENT_SECRET: z.string().optional().default(''),
+  GITHUB_CALLBACK_URL: z
+    .string()
+    .optional()
+    .default('http://localhost:5000/api/v1/integrations/github/callback'),
+  GITHUB_WEBHOOK_SECRET: z.string().optional().default(''),
   AI_PROVIDER: z.enum(['disabled', 'openai', 'gemini', 'anthropic']).default('disabled'),
   AI_API_KEY: z.string().optional().default(''),
   AI_MODEL: z.string().optional().default(''),
@@ -59,6 +66,7 @@ export function loadEnv(rawEnv = process.env) {
 
   const devFallbackAccess = 'dev_only_access_secret_replace_in_production_32chars';
   const devFallbackRefresh = 'dev_only_refresh_secret_replace_in_production_32chars';
+  const devFallbackEnc = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
   return Object.freeze({
     ...data,
@@ -66,6 +74,8 @@ export function loadEnv(rawEnv = process.env) {
       data.JWT_ACCESS_SECRET || (data.NODE_ENV !== 'production' ? devFallbackAccess : ''),
     JWT_REFRESH_SECRET:
       data.JWT_REFRESH_SECRET || (data.NODE_ENV !== 'production' ? devFallbackRefresh : ''),
+    INTEGRATION_ENCRYPTION_KEY:
+      data.INTEGRATION_ENCRYPTION_KEY || (data.NODE_ENV !== 'production' ? devFallbackEnc : ''),
     CLIENT_ORIGINS: data.CLIENT_ORIGIN.split(',')
       .map((origin) => origin.trim())
       .filter(Boolean),

@@ -21,8 +21,8 @@
 | **10** | Task Management | `COMPLETED` | Kanban, List, Calendar, subtasks, deps, comments | Kanban/List/Calendar views, subtasks, cycle-checked dependencies, comments, validated attachments, project progress sync, and 41 passing tests verified and pushed on 2026-11-28. |
 | **11** | Meeting Management | `COMPLETED` | Scheduling, agendas, notes, action items | Meeting scheduling, agendas, participant RSVPs, notes/transcripts, meeting history, task conversion, and 44 passing tests verified and pushed on 2026-11-28. |
 | **12** | Document Management | `COMPLETED` | Folders, docs, ACL sharing, versions, search | Hierarchical folders, structured documents, granular ACL permissions, immutable version history with restore, ACL-filtered search, and 48 passing tests verified and pushed on 2026-11-28. |
-| **13** | GitHub Integration | `NOT STARTED` | OAuth, repo sync, webhooks, task linking | Ready to begin automatically. |
-| **14** | Notifications and Real-Time Features | `NOT STARTED` | Socket.IO engine, notifications, prefs | — |
+| **13** | GitHub Integration | `COMPLETED` | OAuth, repo sync, webhooks, task linking | GitHub OAuth, encrypted tokens, repository sync, HMAC SHA-256 webhooks, task key auto-linking, revocation recovery, and 51 passing tests verified and pushed on 2026-11-28. |
+| **14** | Notifications and Real-Time Features | `NOT STARTED` | Socket.IO engine, notifications, prefs | Ready to begin automatically. |
 | **15** | AI Intelligence Engine | `NOT STARTED` | 7 AI services, approval workflow, audit logs | — |
 | **16** | Analytics and Reporting | `NOT STARTED` | Real-data analytics charts & filters | — |
 | **17** | Security, Testing and Optimization | `NOT STARTED` | Automated test suite, security audit, indexing | — |

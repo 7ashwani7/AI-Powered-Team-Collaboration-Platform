@@ -8,6 +8,7 @@ import {
   ChevronRight,
   FileText,
   FolderKanban,
+  GitPullRequest,
   Layers,
   LayoutDashboard,
   LogOut,
@@ -60,6 +61,7 @@ export function AppShellLayout({
           { to: '/tasks', label: 'Tasks', icon: CheckSquare },
           { to: '/meetings', label: 'Meetings', icon: CalendarClock },
           { to: '/documents', label: 'Documents', icon: FileText },
+          { to: '/code-activity', label: 'Code Activity', icon: GitPullRequest },
         ],
       },
       {
