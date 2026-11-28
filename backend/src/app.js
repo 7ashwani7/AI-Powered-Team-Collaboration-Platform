@@ -20,7 +20,22 @@ export function createApp() {
 
   app.disable('x-powered-by');
   app.use(requestContext);
-  app.use(helmet());
+  app.use(
+    helmet({
+      frameguard: { action: 'deny' },
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: ["'self'", 'data:', 'blob:'],
+          connectSrc: ["'self'", ...env.CLIENT_ORIGINS, 'ws:', 'wss:'],
+          frameAncestors: ["'none'"],
+        },
+      },
+    })
+  );
   app.use(
     cors({
       origin(origin, callback) {
