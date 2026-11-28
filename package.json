@@ -1,0 +1,22 @@
+{
+  "name": "ai-powered-team-collaboration-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enterprise AI-Powered Team Collaboration Platform (~500 teams scale)",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "lint": "npm --workspace backend run lint && npm --workspace frontend run lint",
+    "format": "prettier --write \"**/*.{js,jsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,json,css,md}\"",
+    "test": "npm --workspace backend run test && npm --workspace frontend run test"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}

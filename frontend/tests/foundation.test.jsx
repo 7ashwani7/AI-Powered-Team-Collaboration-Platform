@@ -1,0 +1,83 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider } from '../src/contexts/ThemeContext.jsx';
+import { ToastProvider } from '../src/contexts/ToastContext.jsx';
+import { Button, EmptyState, ThemeSwitcher } from '../src/components/ui/index.js';
+import { AppShellLayout } from '../src/layouts/AppShellLayout.jsx';
+
+describe('Frontend Phase 05 Foundation', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove('dark');
+  });
+
+  it('toggles Light and Dark theme and persists preference in localStorage', () => {
+    render(
+      <ThemeProvider>
+        <ThemeSwitcher />
+      </ThemeProvider>
+    );
+
+    const toggleBtn = screen.getByRole('button', { name: /switch to dark mode/i });
+    fireEvent.click(toggleBtn);
+
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('theme_preference')).toBe('dark');
+
+    const switchBackBtn = screen.getByRole('button', { name: /switch to light mode/i });
+    fireEvent.click(switchBackBtn);
+
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('theme_preference')).toBe('light');
+  });
+
+  it('renders rectangular Button with rounded-md and handles loading state', () => {
+    render(
+      <Button variant="primary" loading>
+        Submit
+      </Button>
+    );
+
+    const btn = screen.getByRole('button', { name: /submit/i });
+    expect(btn).toBeDisabled();
+    expect(btn.className).toContain('rounded-md');
+    expect(btn.className).not.toContain('rounded-full');
+  });
+
+  it('renders EmptyState with honest copy and actionable button', () => {
+    const onAction = vi.fn();
+    render(
+      <EmptyState
+        title="No teams found"
+        description="Create your first team to begin organizing projects."
+        actionLabel="Create Team"
+        onAction={onAction}
+      />
+    );
+
+    expect(screen.getByText('No teams found')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create Team' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders AppShellLayout navigation and toggles sidebar collapse', () => {
+    render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <ToastProvider>
+            <AppShellLayout pageTitle="Foundation Shell">
+              <div>Main Workspace Content</div>
+            </AppShellLayout>
+          </ToastProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Foundation Shell')).toBeInTheDocument();
+    expect(screen.getByText('Main Workspace Content')).toBeInTheDocument();
+
+    const collapseBtn = screen.getByRole('button', { name: /collapse sidebar/i });
+    fireEvent.click(collapseBtn);
+    expect(screen.getByRole('button', { name: /expand sidebar/i })).toBeInTheDocument();
+  });
+});
