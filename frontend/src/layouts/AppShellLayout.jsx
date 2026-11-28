@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  LayoutDashboard,
   LogOut,
   MailWarning,
   Menu,
@@ -49,18 +50,19 @@ export function AppShellLayout({
       {
         label: 'WORKSPACE',
         items: [
-          { to: '/', label: 'Platform Status', icon: Activity, end: true },
+          { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
           { to: '/teams', label: 'Teams', icon: Users },
-          { to: '/design-system', label: 'UI Design System', icon: Palette },
         ],
       },
       {
-        label: 'SETTINGS',
+        label: 'SYSTEM & SETTINGS',
         items: [
           ...(isOwnerOrAdmin
             ? [{ to: '/settings/workspace', label: 'Workspace Settings', icon: Settings }]
             : []),
           { to: '/settings/security', label: 'Security & Sessions', icon: ShieldCheck },
+          { to: '/system-status', label: 'Platform Status', icon: Activity },
+          { to: '/design-system', label: 'UI Design System', icon: Palette },
         ],
       },
     ];

@@ -4,6 +4,9 @@ import { Skeleton } from '../components/ui/Skeleton.jsx';
 import { AppShellLayout } from '../layouts/AppShellLayout.jsx';
 import { ProtectedRoute, PublicOnlyRoute, WorkspaceRequiredRoute } from './RouteGuards.jsx';
 
+const DashboardPage = lazy(() =>
+  import('../pages/dashboard/DashboardPage.jsx').then((m) => ({ default: m.DashboardPage }))
+);
 const FoundationStatusPage = lazy(() =>
   import('../pages/FoundationStatusPage.jsx').then((m) => ({ default: m.FoundationStatusPage }))
 );
@@ -86,7 +89,8 @@ export function AppRoutes() {
 
             <Route element={<WorkspaceRequiredRoute />}>
               <Route element={<AppShellLayout pageTitle="UnifiedOps Platform" />}>
-                <Route path="/" element={<FoundationStatusPage />} />
+                <Route path="/" element={<DashboardPage />} />
+                <Route path="/system-status" element={<FoundationStatusPage />} />
                 <Route path="/teams" element={<TeamsDirectoryPage />} />
                 <Route path="/teams/:teamId" element={<TeamDetailPage />} />
                 <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />

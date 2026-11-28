@@ -16,8 +16,8 @@
 | **05** | Project Setup and Foundation | `COMPLETED` | `frontend/`, `backend/`, configs, base layouts | Monorepo foundation, Express + MongoDB config, React + Vite + Tailwind Light/Dark UI & layouts verified (lint, build, 10 tests, live health) and pushed on 2026-11-28. |
 | **06** | Authentication and Authorization | `COMPLETED` | Auth APIs, JWT/session, RBAC, Auth UI | Registration, login, logout, email verification, forgot/reset password, session management, RBAC guards, and 22 passing tests verified and pushed on 2026-11-28. |
 | **07** | Workspace and Team Management | `COMPLETED` | Workspace & Team CRUD, invites, switching | Multi-tenant workspaces, invitations, role management, workspace switching, ~500-team paginated directory, and 28 passing tests verified and pushed on 2026-11-28. |
-| **08** | Main Dashboard | `NOT STARTED` | Real-data workspace dashboard | Ready to begin automatically. |
-| **09** | Project Management | `NOT STARTED` | Project CRUD, teams, progress, timeline | — |
+| **08** | Main Dashboard | `COMPLETED` | Real-data workspace dashboard | Real-data workspace overview, recent projects, my tasks, upcoming deadlines, activity, notifications, health summary, AI insights, and 32 passing tests verified and pushed on 2026-11-28. |
+| **09** | Project Management | `NOT STARTED` | Project CRUD, teams, progress, timeline | Ready to begin automatically. |
 | **10** | Task Management | `NOT STARTED` | Kanban, List, Calendar, subtasks, deps, comments | — |
 | **11** | Meeting Management | `NOT STARTED` | Scheduling, agendas, notes, action items | — |
 | **12** | Document Management | `NOT STARTED` | Folders, docs, ACL sharing, versions, search | — |
