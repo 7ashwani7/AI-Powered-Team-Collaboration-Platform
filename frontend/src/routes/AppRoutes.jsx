@@ -95,6 +95,12 @@ const AIRecommendationsPage = lazy(() =>
 const AnalyticsPage = lazy(() =>
   import('../pages/analytics/AnalyticsPage.jsx').then((m) => ({ default: m.AnalyticsPage }))
 );
+const PrivacyPolicyPage = lazy(() =>
+  import('../pages/legal/PrivacyPolicyPage.jsx').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('../pages/legal/TermsPage.jsx').then((m) => ({ default: m.TermsPage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -123,6 +129,8 @@ export function AppRoutes() {
 
           <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/invitations/accept" element={<AcceptInvitePage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/onboarding/workspace" element={<WorkspaceOnboardingPage />} />

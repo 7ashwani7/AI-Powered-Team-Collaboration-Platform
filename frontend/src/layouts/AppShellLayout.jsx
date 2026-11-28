@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BarChart3,
@@ -286,6 +286,18 @@ export function AppShellLayout({
         <main className="flex-1 p-4 md:p-6">
           <div className="max-w-[1600px] mx-auto">{children || <Outlet />}</div>
         </main>
+
+        <footer className="px-6 py-3 border-t border-borderDefault bg-surface text-xs text-textMuted flex flex-wrap items-center justify-between gap-2">
+          <span>UnifiedOps Enterprise Collaboration Platform</span>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-textPrimary transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-textPrimary transition-colors">
+              Terms of Service
+            </Link>
+          </div>
+        </footer>
       </div>
     </div>
   );

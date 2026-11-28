@@ -32,7 +32,13 @@ export function AuthLayout({ title, subtitle, children }) {
 
       <footer className="px-6 py-4 border-t border-borderDefault bg-surface text-xs text-textMuted flex flex-wrap items-center justify-between gap-2">
         <span>Enterprise Team Collaboration Platform</span>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <Link to="/privacy-policy" className="hover:text-textPrimary transition-colors">
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="hover:text-textPrimary transition-colors">
+            Terms of Service
+          </Link>
           <Link to="/login" className="hover:text-textPrimary transition-colors">
             Sign In
           </Link>
