@@ -23,7 +23,15 @@ export function AuthProvider({ children }) {
       setUser(data?.user || null);
       setSessionId(data?.sessionId || null);
       if (data?.user?.preferences?.theme) {
-        setTheme(data.user.preferences.theme);
+        let localPref = null;
+        try {
+          localPref = localStorage.getItem('theme_preference');
+        } catch {
+          localPref = null;
+        }
+        if (!localPref || data.user.preferences.theme !== 'system') {
+          setTheme(data.user.preferences.theme);
+        }
       }
     },
     [setTheme]

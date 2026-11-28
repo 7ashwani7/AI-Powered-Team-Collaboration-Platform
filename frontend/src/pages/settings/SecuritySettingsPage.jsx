@@ -9,6 +9,7 @@ import {
   ErrorBanner,
   Input,
   Skeleton,
+  ThemeSwitcher,
 } from '../../components/ui/index.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
@@ -122,11 +123,14 @@ export function SecuritySettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-semibold text-textPrimary">Account Security & Sessions</h2>
-        <p className="text-sm text-textSecondary mt-1">
-          Manage your profile identity, password credentials, email verification, and active sessions.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-semibold text-textPrimary">Account Security & Sessions</h2>
+          <p className="text-sm text-textSecondary mt-1">
+            Manage your profile identity, password credentials, theme preference, and active sessions.
+          </p>
+        </div>
+        <ThemeSwitcher showSystemOption />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -36,7 +36,7 @@ import { projectService } from '../../services/projectService.js';
 import { teamService } from '../../services/teamService.js';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: 'var(--bg-surface)',
+  backgroundColor: 'var(--bg-elevated)',
   borderColor: 'var(--border-default)',
   color: 'var(--text-primary)',
   borderRadius: '6px',
@@ -288,7 +288,7 @@ export function AnalyticsPage() {
                       type="monotone"
                       dataKey="createdTasks"
                       name="Created"
-                      stroke="#2563eb"
+                      stroke="var(--chart-primary)"
                       strokeWidth={2}
                       dot={false}
                     />
@@ -296,7 +296,7 @@ export function AnalyticsPage() {
                       type="monotone"
                       dataKey="completedTasks"
                       name="Completed"
-                      stroke="#15803d"
+                      stroke="var(--chart-success)"
                       strokeWidth={2}
                       dot={false}
                     />
@@ -313,7 +313,7 @@ export function AnalyticsPage() {
                     <XAxis dataKey="label" stroke="var(--text-muted)" fontSize={11} />
                     <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="count" name="Tasks" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" name="Tasks" fill="var(--chart-primary)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -327,7 +327,7 @@ export function AnalyticsPage() {
                     <XAxis dataKey="label" stroke="var(--text-muted)" fontSize={11} />
                     <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Bar dataKey="count" name="Tasks" fill="#0369a1" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" name="Tasks" fill="var(--chart-secondary)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -343,17 +343,17 @@ export function AnalyticsPage() {
                       <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
                       <Legend />
-                      <Bar dataKey="openTasks" name="Open" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="openTasks" name="Open" fill="var(--chart-primary)" radius={[4, 4, 0, 0]} />
                       <Bar
                         dataKey="overdueTasks"
                         name="Overdue"
-                        fill="#b91c1c"
+                        fill="var(--chart-danger)"
                         radius={[4, 4, 0, 0]}
                       />
                       <Bar
                         dataKey="completedTasks"
                         name="Completed"
-                        fill="#15803d"
+                        fill="var(--chart-success)"
                         radius={[4, 4, 0, 0]}
                       />
                     </BarChart>
@@ -381,7 +381,7 @@ export function AnalyticsPage() {
                     type="monotone"
                     dataKey="workspaceEvents"
                     name="Workspace Activity"
-                    stroke="#0369a1"
+                    stroke="var(--chart-secondary)"
                     strokeWidth={2}
                     dot={false}
                   />
@@ -389,7 +389,7 @@ export function AnalyticsPage() {
                     type="monotone"
                     dataKey="codeEvents"
                     name="GitHub Commits & PRs"
-                    stroke="#b45309"
+                    stroke="var(--chart-warning)"
                     strokeWidth={2}
                     dot={false}
                   />

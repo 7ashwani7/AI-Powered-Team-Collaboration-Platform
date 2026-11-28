@@ -54,7 +54,7 @@ Executed via `npm run test` following all final Phase 18 additions (`PrivacyPoli
   - `aiIntelligence.test.js` (2 tests)
   - `analytics.test.js` (1 test)
   - `securityAndPerf.test.js` (3 tests)
-- **Frontend UI & Component Test Suite (`frontend/tests/`):** **14 test files passed, 31 tests passed (0 failed, 0 skipped)**
+- **Frontend UI & Component Test Suite (`frontend/tests/`):** **15 test files passed, 33 tests passed (0 failed, 0 skipped)**
   - `foundation.test.jsx` (4 tests)
   - `auth.test.jsx` (5 tests)
   - `workspaceTeam.test.jsx` (3 tests)
@@ -69,5 +69,6 @@ Executed via `npm run test` following all final Phase 18 additions (`PrivacyPoli
   - `analytics.test.jsx` (1 test)
   - `legalPages.test.jsx` (1 test)
   - `branding.test.jsx` (2 tests)
+  - `theme.test.jsx` (2 tests)
 
-**Combined Total:** **27 test files, 68 automated tests passing (100% pass rate).**
+**Combined Total:** **28 test files, 70 automated tests passing (100% pass rate).**
