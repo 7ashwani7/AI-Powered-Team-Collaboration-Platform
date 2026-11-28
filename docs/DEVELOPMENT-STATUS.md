@@ -20,8 +20,8 @@
 | **09** | Project Management | `COMPLETED` | Project CRUD, teams, progress, timeline | Project CRUD, multi-team assignments, visibility ACLs, deadlines, archive/restore, computed progress, activity timeline, and 36 passing tests verified and pushed on 2026-11-28. |
 | **10** | Task Management | `COMPLETED` | Kanban, List, Calendar, subtasks, deps, comments | Kanban/List/Calendar views, subtasks, cycle-checked dependencies, comments, validated attachments, project progress sync, and 41 passing tests verified and pushed on 2026-11-28. |
 | **11** | Meeting Management | `COMPLETED` | Scheduling, agendas, notes, action items | Meeting scheduling, agendas, participant RSVPs, notes/transcripts, meeting history, task conversion, and 44 passing tests verified and pushed on 2026-11-28. |
-| **12** | Document Management | `NOT STARTED` | Folders, docs, ACL sharing, versions, search | Ready to begin automatically. |
-| **13** | GitHub Integration | `NOT STARTED` | OAuth, repo sync, webhooks, task linking | — |
+| **12** | Document Management | `COMPLETED` | Folders, docs, ACL sharing, versions, search | Hierarchical folders, structured documents, granular ACL permissions, immutable version history with restore, ACL-filtered search, and 48 passing tests verified and pushed on 2026-11-28. |
+| **13** | GitHub Integration | `NOT STARTED` | OAuth, repo sync, webhooks, task linking | Ready to begin automatically. |
 | **14** | Notifications and Real-Time Features | `NOT STARTED` | Socket.IO engine, notifications, prefs | — |
 | **15** | AI Intelligence Engine | `NOT STARTED` | 7 AI services, approval workflow, audit logs | — |
 | **16** | Analytics and Reporting | `NOT STARTED` | Real-data analytics charts & filters | — |

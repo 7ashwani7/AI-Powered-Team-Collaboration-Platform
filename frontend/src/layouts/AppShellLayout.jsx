@@ -6,6 +6,7 @@ import {
   CheckSquare,
   ChevronLeft,
   ChevronRight,
+  FileText,
   FolderKanban,
   Layers,
   LayoutDashboard,
@@ -58,6 +59,7 @@ export function AppShellLayout({
           { to: '/projects', label: 'Projects', icon: FolderKanban },
           { to: '/tasks', label: 'Tasks', icon: CheckSquare },
           { to: '/meetings', label: 'Meetings', icon: CalendarClock },
+          { to: '/documents', label: 'Documents', icon: FileText },
         ],
       },
       {

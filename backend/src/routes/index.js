@@ -7,6 +7,7 @@ import dashboardRoutes from './dashboardRoutes.js';
 import projectRoutes from './projectRoutes.js';
 import taskRoutes from './taskRoutes.js';
 import meetingRoutes from './meetingRoutes.js';
+import documentRoutes from './documentRoutes.js';
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use('/dashboard', dashboardRoutes);
 router.use('/projects', projectRoutes);
 router.use('/tasks', taskRoutes);
 router.use('/meetings', meetingRoutes);
+router.use('/', documentRoutes);
 
 export default router;
