@@ -84,6 +84,14 @@ const NotificationsPage = lazy(() =>
     default: m.NotificationsPage,
   }))
 );
+const AIAssistantPage = lazy(() =>
+  import('../pages/ai/AIAssistantPage.jsx').then((m) => ({ default: m.AIAssistantPage }))
+);
+const AIRecommendationsPage = lazy(() =>
+  import('../pages/ai/AIRecommendationsPage.jsx').then((m) => ({
+    default: m.AIRecommendationsPage,
+  }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -131,6 +139,8 @@ export function AppRoutes() {
                 <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
                 <Route path="/code-activity" element={<CodeActivityPage />} />
                 <Route path="/notifications" element={<NotificationsPage />} />
+                <Route path="/ai-assistant" element={<AIAssistantPage />} />
+                <Route path="/ai-recommendations" element={<AIRecommendationsPage />} />
                 <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />
                 <Route path="/settings/security" element={<SecuritySettingsPage />} />
                 <Route path="/design-system" element={<DesignSystemPage />} />

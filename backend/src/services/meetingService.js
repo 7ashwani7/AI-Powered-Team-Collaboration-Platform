@@ -81,7 +81,7 @@ function serializeMeeting(m, notes = null) {
   };
 }
 
-function canViewMeeting(meeting, { userId, workspaceRole }) {
+export function canViewMeeting(meeting, { userId, workspaceRole }) {
   if (workspaceRole === 'owner' || workspaceRole === 'admin') return true;
   const uid = String(userId);
   if (meeting.organizerId?.toString() === uid) return true;

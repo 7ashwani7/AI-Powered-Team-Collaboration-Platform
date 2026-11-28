@@ -5,6 +5,7 @@ import {
   ArchiveRestore,
   ArrowLeft,
   Calendar,
+  Cpu,
   Edit3,
   LayoutGrid,
   List,
@@ -36,6 +37,7 @@ import { projectService } from '../../services/projectService.js';
 import { taskService } from '../../services/taskService.js';
 import { teamService } from '../../services/teamService.js';
 import { workspaceService } from '../../services/workspaceService.js';
+import { aiService } from '../../services/aiService.js';
 
 const STATUS_BADGES = {
   planning: 'neutral',
@@ -77,6 +79,8 @@ export function ProjectDetailPage() {
 
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false);
   const [archiving, setArchiving] = useState(false);
+  const [analyzingHealth, setAnalyzingHealth] = useState(false);
+  const [aiHealthResult, setAiHealthResult] = useState(null);
 
   const loadProject = useCallback(async () => {
     setLoading(true);
@@ -172,6 +176,19 @@ export function ProjectDetailPage() {
     }
   };
 
+  const handleAnalyzeHealth = async () => {
+    setAnalyzingHealth(true);
+    try {
+      const res = await aiService.analyzeProjectHealth(projectId);
+      setAiHealthResult(res.data);
+      addToast({ title: 'AI health analysis ready', variant: 'success' });
+    } catch (err) {
+      addToast({ title: 'Analysis failed', message: err.message, variant: 'error' });
+    } finally {
+      setAnalyzingHealth(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="space-y-4">
@@ -224,6 +241,16 @@ export function ProjectDetailPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          {!isArchived ? (
+            <Button
+              variant="outline"
+              leftIcon={Cpu}
+              loading={analyzingHealth}
+              onClick={handleAnalyzeHealth}
+            >
+              Analyze Health
+            </Button>
+          ) : null}
           {permissions.canEdit && !isArchived ? (
             <>
               <Button variant="primary" leftIcon={Plus} onClick={() => setCreateTaskOpen(true)}>
@@ -270,7 +297,44 @@ export function ProjectDetailPage() {
 
       {activeTab === 'overview' ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card title="Delivery Progress" className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
+            {aiHealthResult?.insight ? (
+              <Card
+                title="AI Project Health Assessment"
+                actions={
+                  <Badge
+                    variant={
+                      aiHealthResult.insight.healthStatus === 'healthy'
+                        ? 'success'
+                        : aiHealthResult.insight.healthStatus === 'critical'
+                          ? 'danger'
+                          : 'warning'
+                    }
+                  >
+                    {aiHealthResult.insight.healthStatus.replace('_', ' ')}
+                  </Badge>
+                }
+              >
+                <div className="space-y-3 text-sm">
+                  <p className="text-textPrimary">{aiHealthResult.insight.summary}</p>
+                  {aiHealthResult.recommendations?.length > 0 ? (
+                    <div className="pt-2 border-t border-borderDefault flex items-center justify-between gap-2 text-xs">
+                      <span className="text-textSecondary">
+                        {aiHealthResult.recommendations.length} recommendation(s) queued for human
+                        review.
+                      </span>
+                      <Link
+                        to="/ai-recommendations"
+                        className="font-medium text-accent-text hover:underline"
+                      >
+                        Review &amp; Approve
+                      </Link>
+                    </div>
+                  ) : null}
+                </div>
+              </Card>
+            ) : null}
+            <Card title="Delivery Progress">
             <div className="space-y-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-textSecondary">
@@ -311,6 +375,7 @@ export function ProjectDetailPage() {
               </div>
             </div>
           </Card>
+          </div>
 
           <Card title={`Assigned Teams (${project.assignedTeams?.length || 0})`}>
             {project.assignedTeams?.length ? (

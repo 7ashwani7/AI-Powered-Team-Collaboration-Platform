@@ -10,6 +10,7 @@ import meetingRoutes from './meetingRoutes.js';
 import documentRoutes from './documentRoutes.js';
 import githubRoutes from './githubRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
+import aiRoutes from './aiRoutes.js';
 
 const router = Router();
 
@@ -24,5 +25,6 @@ router.use('/meetings', meetingRoutes);
 router.use('/', documentRoutes);
 router.use('/integrations/github', githubRoutes);
 router.use('/notifications', notificationRoutes);
+router.use('/ai', aiRoutes);
 
 export default router;

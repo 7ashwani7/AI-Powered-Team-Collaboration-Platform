@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
+  Cpu,
   ExternalLink,
   ListChecks,
   Plus,
@@ -24,6 +25,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { useToast } from '../../hooks/useToast.js';
 import { meetingService } from '../../services/meetingService.js';
 import { projectService } from '../../services/projectService.js';
+import { aiService } from '../../services/aiService.js';
 
 export function MeetingDetailPage() {
   const { meetingId } = useParams();
@@ -43,6 +45,8 @@ export function MeetingDetailPage() {
   const [actionTitle, setActionTitle] = useState('');
   const [addingAction, setAddingAction] = useState(false);
   const [convertProjectId, setConvertProjectId] = useState('');
+  const [analyzingMeeting, setAnalyzingMeeting] = useState(false);
+  const [aiMeetingResult, setAiMeetingResult] = useState(null);
 
   const loadMeeting = useCallback(async () => {
     setLoading(true);
@@ -152,6 +156,26 @@ export function MeetingDetailPage() {
     }
   };
 
+  const handleAnalyzeMeeting = async () => {
+    setAnalyzingMeeting(true);
+    try {
+      const res = await aiService.analyzeMeeting(meetingId);
+      setAiMeetingResult(res.data);
+      if (res.data?.insight?.summary) {
+        setSummary(res.data.insight.summary);
+      }
+      addToast({
+        title: 'Meeting analyzed',
+        message: `${res.data?.recommendations?.length || 0} action recommendation(s) added to approval queue.`,
+        variant: 'success',
+      });
+    } catch (err) {
+      addToast({ title: 'AI summarization failed', message: err.message, variant: 'error' });
+    } finally {
+      setAnalyzingMeeting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="space-y-4">
@@ -202,6 +226,15 @@ export function MeetingDetailPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            leftIcon={Cpu}
+            loading={analyzingMeeting}
+            onClick={handleAnalyzeMeeting}
+          >
+            AI Summarize &amp; Extract
+          </Button>
           {meeting.meetingUrl ? (
             <a href={meeting.meetingUrl} target="_blank" rel="noreferrer">
               <Button variant="outline" size="sm" rightIcon={ExternalLink}>
@@ -250,6 +283,20 @@ export function MeetingDetailPage() {
               <Button type="submit" variant="primary" leftIcon={Save} loading={savingNotes}>
                 Save Meeting Notes
               </Button>
+              {aiMeetingResult?.recommendations?.length > 0 ? (
+                <div className="p-3 rounded-md border border-borderDefault bg-subtle/40 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-textSecondary">
+                    AI extracted {aiMeetingResult.recommendations.length} follow-up task
+                    recommendation(s) awaiting human approval.
+                  </span>
+                  <Link
+                    to="/ai-recommendations"
+                    className="font-medium text-accent-text hover:underline shrink-0"
+                  >
+                    Review Queue
+                  </Link>
+                </div>
+              ) : null}
             </form>
           </Card>
 

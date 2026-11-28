@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Cpu,
   History,
   Lock,
   Plus,
@@ -26,6 +27,7 @@ import {
 import { useToast } from '../../hooks/useToast.js';
 import { documentService } from '../../services/documentService.js';
 import { workspaceService } from '../../services/workspaceService.js';
+import { aiService } from '../../services/aiService.js';
 
 export function DocumentDetailPage() {
   const { documentId } = useParams();
@@ -51,6 +53,9 @@ export function DocumentDetailPage() {
 
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [aiQuestion, setAiQuestion] = useState('');
+  const [aiResult, setAiResult] = useState(null);
+  const [analyzingDoc, setAnalyzingDoc] = useState(false);
 
   const loadDocument = useCallback(async () => {
     setLoading(true);
@@ -143,6 +148,22 @@ export function DocumentDetailPage() {
       addToast({ title: 'Delete failed', message: err.message, variant: 'error' });
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const handleAnalyzeDoc = async (mode) => {
+    setAnalyzingDoc(true);
+    try {
+      const res = await aiService.analyzeDocument(documentId, {
+        mode,
+        question: mode === 'qa' ? aiQuestion.trim() : '',
+      });
+      setAiResult(res.data?.insight || null);
+      addToast({ title: 'Document analysis complete', variant: 'success' });
+    } catch (err) {
+      addToast({ title: 'AI analysis failed', message: err.message, variant: 'error' });
+    } finally {
+      setAnalyzingDoc(false);
     }
   };
 
@@ -246,7 +267,49 @@ export function DocumentDetailPage() {
           </Card>
         </div>
 
-        <div>
+        <div className="space-y-6">
+          <Card
+            title="AI Document Intelligence"
+            actions={<Cpu className="h-4 w-4 text-accent-text" />}
+          >
+            <div className="space-y-3">
+              <Button
+                variant="outline"
+                size="sm"
+                leftIcon={Cpu}
+                loading={analyzingDoc}
+                onClick={() => handleAnalyzeDoc('summarize')}
+                className="w-full"
+              >
+                Summarize Document
+              </Button>
+              <div className="space-y-2 pt-2 border-t border-borderDefault">
+                <Input
+                  label="Ask about this document"
+                  placeholder="Key decisions, budgets, timelines..."
+                  value={aiQuestion}
+                  onChange={(e) => setAiQuestion(e.target.value)}
+                />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={!aiQuestion.trim()}
+                  loading={analyzingDoc}
+                  onClick={() => handleAnalyzeDoc('qa')}
+                  className="w-full"
+                >
+                  Ask Document Q&amp;A
+                </Button>
+              </div>
+              {aiResult ? (
+                <div className="p-3 rounded-md border border-borderDefault bg-subtle/40 text-xs text-textPrimary space-y-1.5">
+                  <p className="font-semibold">Analysis Output</p>
+                  <p className="text-textSecondary leading-relaxed">{aiResult.summary}</p>
+                </div>
+              ) : null}
+            </div>
+          </Card>
+
           <Card
             title={`Version History (${versions.length})`}
             actions={<History className="h-4 w-4 text-textMuted" />}
