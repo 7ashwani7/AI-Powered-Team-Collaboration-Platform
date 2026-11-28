@@ -17,8 +17,8 @@
 | **06** | Authentication and Authorization | `COMPLETED` | Auth APIs, JWT/session, RBAC, Auth UI | Registration, login, logout, email verification, forgot/reset password, session management, RBAC guards, and 22 passing tests verified and pushed on 2026-11-28. |
 | **07** | Workspace and Team Management | `COMPLETED` | Workspace & Team CRUD, invites, switching | Multi-tenant workspaces, invitations, role management, workspace switching, ~500-team paginated directory, and 28 passing tests verified and pushed on 2026-11-28. |
 | **08** | Main Dashboard | `COMPLETED` | Real-data workspace dashboard | Real-data workspace overview, recent projects, my tasks, upcoming deadlines, activity, notifications, health summary, AI insights, and 32 passing tests verified and pushed on 2026-11-28. |
-| **09** | Project Management | `NOT STARTED` | Project CRUD, teams, progress, timeline | Ready to begin automatically. |
-| **10** | Task Management | `NOT STARTED` | Kanban, List, Calendar, subtasks, deps, comments | — |
+| **09** | Project Management | `COMPLETED` | Project CRUD, teams, progress, timeline | Project CRUD, multi-team assignments, visibility ACLs, deadlines, archive/restore, computed progress, activity timeline, and 36 passing tests verified and pushed on 2026-11-28. |
+| **10** | Task Management | `NOT STARTED` | Kanban, List, Calendar, subtasks, deps, comments | Ready to begin automatically. |
 | **11** | Meeting Management | `NOT STARTED` | Scheduling, agendas, notes, action items | — |
 | **12** | Document Management | `NOT STARTED` | Folders, docs, ACL sharing, versions, search | — |
 | **13** | GitHub Integration | `NOT STARTED` | OAuth, repo sync, webhooks, task linking | — |

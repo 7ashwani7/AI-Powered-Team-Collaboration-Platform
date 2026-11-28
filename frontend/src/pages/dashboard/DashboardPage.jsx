@@ -92,7 +92,7 @@ export function DashboardPage() {
 
   const kpis = [
     { label: 'Active Teams', value: overview.teamsCount ?? 0, icon: Users, to: '/teams' },
-    { label: 'Authorized Projects', value: overview.projectsCount ?? 0, icon: FolderKanban },
+    { label: 'Authorized Projects', value: overview.projectsCount ?? 0, icon: FolderKanban, to: '/projects' },
     { label: 'My Open Tasks', value: overview.myOpenTasksCount ?? 0, icon: CheckSquare },
     {
       label: 'Overdue / Blocked',
@@ -166,9 +166,10 @@ export function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {recentProjects.map((project) => (
-                <div
+                <Link
                   key={project.id}
-                  className="p-3 rounded-md border border-borderDefault bg-subtle/50 space-y-2"
+                  to={`/projects/${project.id}`}
+                  className="block p-3 rounded-md border border-borderDefault bg-subtle/50 space-y-2 hover:border-[var(--accent-primary)] transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
@@ -191,7 +192,7 @@ export function DashboardPage() {
                       style={{ width: `${project.progressPercent}%` }}
                     />
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           )}

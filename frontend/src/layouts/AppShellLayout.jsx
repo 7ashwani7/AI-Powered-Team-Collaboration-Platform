@@ -4,6 +4,7 @@ import {
   Activity,
   ChevronLeft,
   ChevronRight,
+  FolderKanban,
   Layers,
   LayoutDashboard,
   LogOut,
@@ -52,6 +53,7 @@ export function AppShellLayout({
         items: [
           { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
           { to: '/teams', label: 'Teams', icon: Users },
+          { to: '/projects', label: 'Projects', icon: FolderKanban },
         ],
       },
       {
