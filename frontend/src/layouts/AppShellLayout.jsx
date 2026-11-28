@@ -1,39 +1,81 @@
 import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
   ChevronLeft,
   ChevronRight,
   Layers,
+  LogOut,
+  MailWarning,
   Menu,
   Palette,
+  ShieldCheck,
   X,
 } from 'lucide-react';
+import { Button } from '../components/ui/Button.jsx';
 import { ThemeSwitcher } from '../components/ui/ThemeSwitcher.jsx';
+import { UserAvatar } from '../components/ui/UserAvatar.jsx';
+import { useAuth } from '../hooks/useAuth.js';
+import { useToast } from '../hooks/useToast.js';
+import { authService } from '../services/authService.js';
 
 const DEFAULT_NAV_GROUPS = [
   {
-    label: 'FOUNDATION',
+    label: 'PLATFORM',
     items: [
       { to: '/', label: 'Platform Status', icon: Activity, end: true },
       { to: '/design-system', label: 'UI Design System', icon: Palette },
     ],
   },
+  {
+    label: 'ACCOUNT',
+    items: [{ to: '/settings/security', label: 'Security & Sessions', icon: ShieldCheck }],
+  },
 ];
 
 /**
  * Responsive enterprise SaaS application shell supporting Light/Dark modes,
- * collapsible desktop sidebar, and mobile drawer navigation.
+ * collapsible desktop sidebar, mobile drawer navigation, and authenticated session controls.
  */
 export function AppShellLayout({
   navGroups = DEFAULT_NAV_GROUPS,
-  pageTitle = 'Workspace Foundation',
+  pageTitle = 'UnifiedOps Workspace',
   workspaceSlot = null,
   headerActions = null,
   children,
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resendingVerification, setResendingVerification] = useState(false);
+
+  const { user, logout } = useAuth();
+  const { addToast } = useToast();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
+  const handleResendVerification = async () => {
+    setResendingVerification(true);
+    try {
+      await authService.resendVerification();
+      addToast({
+        title: 'Verification email sent',
+        message: `Check ${user?.email} for your verification link.`,
+        variant: 'success',
+      });
+    } catch (err) {
+      addToast({
+        title: 'Unable to send verification email',
+        message: err.message,
+        variant: 'error',
+      });
+    } finally {
+      setResendingVerification(false);
+    }
+  };
 
   const renderNavContent = (isMobile = false) => (
     <div className="flex flex-col h-full bg-surface border-r border-borderDefault">
@@ -110,6 +152,29 @@ export function AppShellLayout({
           </div>
         ))}
       </nav>
+
+      {user ? (
+        <div className="p-3 border-t border-borderDefault space-y-2">
+          {(!collapsed || isMobile) && (
+            <div className="flex items-center gap-2.5 px-1">
+              <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-textPrimary truncate">{user.name}</p>
+                <p className="text-[11px] text-textMuted truncate">{user.email}</p>
+              </div>
+            </div>
+          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            leftIcon={LogOut}
+            onClick={handleLogout}
+            className="w-full justify-start text-textSecondary"
+          >
+            {(!collapsed || isMobile) && 'Sign Out'}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 
@@ -154,6 +219,27 @@ export function AppShellLayout({
             <ThemeSwitcher />
           </div>
         </header>
+
+        {user && !user.isEmailVerified ? (
+          <div className="bg-[var(--status-warning-bg)] text-[var(--status-warning-text)] border-b border-[var(--status-warning-border)] px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2">
+              <MailWarning className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Your email address ({user.email}) is not yet verified. Verify your email to unlock
+                workspace administration, integrations, and AI capabilities.
+              </span>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              loading={resendingVerification}
+              onClick={handleResendVerification}
+              className="bg-surface text-textPrimary"
+            >
+              Resend Verification
+            </Button>
+          </div>
+        ) : null}
 
         <main className="flex-1 p-4 md:p-6">
           <div className="max-w-[1600px] mx-auto">{children || <Outlet />}</div>

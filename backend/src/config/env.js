@@ -19,6 +19,11 @@ const envSchema = z.object({
   AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(20000),
   AI_MAX_TOKENS_PER_REQUEST: z.coerce.number().int().min(100).max(16000).default(1500),
   AI_DAILY_WORKSPACE_TOKEN_LIMIT: z.coerce.number().int().min(1000).default(250000),
+  SMTP_HOST: z.string().optional().default(''),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_USER: z.string().optional().default(''),
+  SMTP_PASS: z.string().optional().default(''),
+  EMAIL_FROM: z.string().default('noreply@unifiedops.local'),
   UPLOAD_MAX_SIZE_MB: z.coerce.number().int().min(1).max(50).default(10),
   UPLOAD_DIR: z.string().default('./uploads'),
 });
@@ -52,8 +57,15 @@ export function loadEnv(rawEnv = process.env) {
     }
   }
 
+  const devFallbackAccess = 'dev_only_access_secret_replace_in_production_32chars';
+  const devFallbackRefresh = 'dev_only_refresh_secret_replace_in_production_32chars';
+
   return Object.freeze({
     ...data,
+    JWT_ACCESS_SECRET:
+      data.JWT_ACCESS_SECRET || (data.NODE_ENV !== 'production' ? devFallbackAccess : ''),
+    JWT_REFRESH_SECRET:
+      data.JWT_REFRESH_SECRET || (data.NODE_ENV !== 'production' ? devFallbackRefresh : ''),
     CLIENT_ORIGINS: data.CLIENT_ORIGIN.split(',')
       .map((origin) => origin.trim())
       .filter(Boolean),

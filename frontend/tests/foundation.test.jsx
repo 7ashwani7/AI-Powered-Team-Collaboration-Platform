@@ -2,8 +2,28 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from '../src/contexts/ThemeContext.jsx';
 import { ToastProvider } from '../src/contexts/ToastContext.jsx';
+import { AuthContext } from '../src/hooks/useAuth.js';
 import { Button, EmptyState, ThemeSwitcher } from '../src/components/ui/index.js';
 import { AppShellLayout } from '../src/layouts/AppShellLayout.jsx';
+
+const mockAuthValue = {
+  user: {
+    id: 'u1',
+    name: 'Elena Vance',
+    email: 'elena@enterprise.test',
+    isEmailVerified: true,
+    preferences: { theme: 'system' },
+  },
+  sessionId: 's1',
+  isAuthenticated: true,
+  isBootstrapping: false,
+  login: vi.fn(),
+  register: vi.fn(),
+  logout: vi.fn(),
+  refreshSession: vi.fn(),
+  updateUserState: vi.fn(),
+  setAccessToken: vi.fn(),
+};
 
 describe('Frontend Phase 05 Foundation', () => {
   beforeEach(() => {
@@ -65,9 +85,11 @@ describe('Frontend Phase 05 Foundation', () => {
       <MemoryRouter>
         <ThemeProvider>
           <ToastProvider>
-            <AppShellLayout pageTitle="Foundation Shell">
-              <div>Main Workspace Content</div>
-            </AppShellLayout>
+            <AuthContext.Provider value={mockAuthValue}>
+              <AppShellLayout pageTitle="Foundation Shell">
+                <div>Main Workspace Content</div>
+              </AppShellLayout>
+            </AuthContext.Provider>
           </ToastProvider>
         </ThemeProvider>
       </MemoryRouter>

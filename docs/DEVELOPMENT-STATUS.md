@@ -14,8 +14,8 @@
 | **03** | Database Design | `COMPLETED` | `docs/DATABASE-SCHEMA.md` | All 19 core + 5 supporting MongoDB schemas, indexes, validation, ownership, and tenant isolation verified on 2026-11-28. |
 | **04** | UI/UX Design System | `COMPLETED` | `docs/UI-UX-GUIDELINES.md` | Enterprise Light/Dark theme tokens, typography, spacing, navigation, breakpoints, components, and empty/error states verified on 2026-11-28. |
 | **05** | Project Setup and Foundation | `COMPLETED` | `frontend/`, `backend/`, configs, base layouts | Monorepo foundation, Express + MongoDB config, React + Vite + Tailwind Light/Dark UI & layouts verified (lint, build, 10 tests, live health) and pushed on 2026-11-28. |
-| **06** | Authentication and Authorization | `NOT STARTED` | Auth APIs, JWT/session, RBAC, Auth UI | Ready to begin automatically. |
-| **07** | Workspace and Team Management | `NOT STARTED` | Workspace & Team CRUD, invites, switching | — |
+| **06** | Authentication and Authorization | `COMPLETED` | Auth APIs, JWT/session, RBAC, Auth UI | Registration, login, logout, email verification, forgot/reset password, session management, RBAC guards, and 22 passing tests verified and pushed on 2026-11-28. |
+| **07** | Workspace and Team Management | `NOT STARTED` | Workspace & Team CRUD, invites, switching | Ready to begin automatically. |
 | **08** | Main Dashboard | `NOT STARTED` | Real-data workspace dashboard | — |
 | **09** | Project Management | `NOT STARTED` | Project CRUD, teams, progress, timeline | — |
 | **10** | Task Management | `NOT STARTED` | Kanban, List, Calendar, subtasks, deps, comments | — |

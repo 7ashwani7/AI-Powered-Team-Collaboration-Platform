@@ -13,21 +13,46 @@ export class ApiClientError extends Error {
 
 let accessTokenGetter = () => null;
 let workspaceIdGetter = () => null;
+let refreshHandler = null;
+let pendingRefreshPromise = null;
 
-export function configureApiClient({ getAccessToken, getWorkspaceId }) {
+export function configureApiClient({ getAccessToken, getWorkspaceId, onRefreshSession }) {
   if (typeof getAccessToken === 'function') {
     accessTokenGetter = getAccessToken;
   }
   if (typeof getWorkspaceId === 'function') {
     workspaceIdGetter = getWorkspaceId;
   }
+  if (typeof onRefreshSession === 'function') {
+    refreshHandler = onRefreshSession;
+  }
+}
+
+async function performSingleFlightRefresh() {
+  if (!refreshHandler) return null;
+  if (!pendingRefreshPromise) {
+    pendingRefreshPromise = Promise.resolve()
+      .then(() => refreshHandler())
+      .finally(() => {
+        pendingRefreshPromise = null;
+      });
+  }
+  return pendingRefreshPromise;
 }
 
 /**
- * Unified REST fetch wrapper attaching auth/workspace headers and normalizing API errors.
+ * Unified REST fetch wrapper attaching auth/workspace headers, performing single-flight
+ * token refresh on 401 expiration, and normalizing structured API errors.
  */
 export async function apiRequest(path, options = {}) {
-  const { method = 'GET', body, headers = {}, signal, skipWorkspace = false } = options;
+  const {
+    method = 'GET',
+    body,
+    headers = {},
+    signal,
+    skipWorkspace = false,
+    skipAuthRefresh = false,
+  } = options;
 
   const requestHeaders = {
     Accept: 'application/json',
@@ -62,6 +87,21 @@ export async function apiRequest(path, options = {}) {
     payload = await response.json();
   }
 
+  if (
+    response.status === 401 &&
+    !skipAuthRefresh &&
+    refreshHandler &&
+    payload?.error?.code === 'TOKEN_EXPIRED'
+  ) {
+    const renewedToken = await performSingleFlightRefresh();
+    if (renewedToken) {
+      return apiRequest(path, {
+        ...options,
+        skipAuthRefresh: true,
+      });
+    }
+  }
+
   if (!response.ok) {
     const err = payload?.error || {};
     throw new ApiClientError(err.message || `Request failed with status ${response.status}`, {
@@ -75,6 +115,7 @@ export async function apiRequest(path, options = {}) {
 }
 
 export const systemService = {
-  getHealth: (signal) => apiRequest('/health', { signal, skipWorkspace: true }),
-  getReadiness: (signal) => apiRequest('/ready', { signal, skipWorkspace: true }),
+  getHealth: (signal) => apiRequest('/health', { signal, skipWorkspace: true, skipAuthRefresh: true }),
+  getReadiness: (signal) =>
+    apiRequest('/ready', { signal, skipWorkspace: true, skipAuthRefresh: true }),
 };
