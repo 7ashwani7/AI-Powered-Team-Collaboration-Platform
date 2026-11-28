@@ -3,10 +3,12 @@ import { env } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
 import { logger } from './config/logger.js';
 import { createApp } from './app.js';
+import { initSocketServer } from './sockets/socketServer.js';
 
 async function bootstrap() {
   const app = createApp();
   const server = http.createServer(app);
+  const io = initSocketServer(server);
 
   if (env.MONGODB_URI) {
     try {
@@ -30,6 +32,7 @@ async function bootstrap() {
 
   async function shutdown(signal) {
     logger.info('Graceful shutdown initiated', { signal });
+    io.close();
     server.close(async () => {
       await disconnectDB();
       process.exit(0);

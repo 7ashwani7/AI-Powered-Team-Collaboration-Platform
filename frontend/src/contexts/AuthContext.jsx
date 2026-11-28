@@ -11,12 +11,15 @@ export function AuthProvider({ children }) {
   const { setTheme } = useTheme();
   const [user, setUser] = useState(null);
   const [sessionId, setSessionId] = useState(null);
+  const [accessToken, setAccessTokenState] = useState(null);
   const [isBootstrapping, setIsBootstrapping] = useState(true);
   const accessTokenRef = useRef(null);
 
   const applyAuthSession = useCallback(
     (data) => {
-      accessTokenRef.current = data?.accessToken || null;
+      const nextToken = data?.accessToken || null;
+      accessTokenRef.current = nextToken;
+      setAccessTokenState(nextToken);
       setUser(data?.user || null);
       setSessionId(data?.sessionId || null);
       if (data?.user?.preferences?.theme) {
@@ -28,6 +31,7 @@ export function AuthProvider({ children }) {
 
   const clearAuthSession = useCallback(() => {
     accessTokenRef.current = null;
+    setAccessTokenState(null);
     setUser(null);
     setSessionId(null);
   }, []);
@@ -110,12 +114,14 @@ export function AuthProvider({ children }) {
 
   const setAccessToken = useCallback((nextToken) => {
     accessTokenRef.current = nextToken;
+    setAccessTokenState(nextToken || null);
   }, []);
 
   const value = useMemo(
     () => ({
       user,
       sessionId,
+      accessToken,
       isAuthenticated: Boolean(user),
       isBootstrapping,
       login,
@@ -128,6 +134,7 @@ export function AuthProvider({ children }) {
     [
       user,
       sessionId,
+      accessToken,
       isBootstrapping,
       login,
       register,

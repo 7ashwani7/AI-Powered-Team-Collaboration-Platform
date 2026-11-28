@@ -15,6 +15,7 @@ import { buildPaginationMeta, parsePagination } from '../utils/pagination.js';
 import { sendWorkspaceInvitationEmail } from '../integrations/email/emailService.js';
 import { recordAuditLog } from './auditService.js';
 import { recordActivity } from './activityService.js';
+import { createNotification } from './notificationService.js';
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -459,6 +460,19 @@ export async function createInvitation(workspace, inviterUser, payload, meta = {
     role: invitation.role,
     token: rawToken,
   });
+
+  if (existingUser) {
+    await createNotification({
+      workspaceId: workspace._id,
+      recipientId: existingUser._id,
+      actorId: inviterUser._id,
+      type: 'team_invite',
+      title: `Invitation to ${workspace.name}`,
+      message: `${inviterUser.name} invited you to join ${workspace.name} as ${invitation.role}.`,
+      entityType: 'workspace',
+      entityId: workspace._id,
+    });
+  }
 
   await recordAuditLog({
     workspaceId: workspace._id,

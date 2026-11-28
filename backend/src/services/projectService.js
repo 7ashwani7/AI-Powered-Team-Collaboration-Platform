@@ -7,6 +7,8 @@ import { buildPaginationMeta, parsePagination } from '../utils/pagination.js';
 import { listActivityLogs, recordActivity } from './activityService.js';
 import { recordAuditLog } from './auditService.js';
 import { buildProjectVisibilityFilter } from './dashboardService.js';
+import { createNotification } from './notificationService.js';
+import { emitToProject, emitToWorkspace } from '../sockets/socketServer.js';
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -285,7 +287,10 @@ export async function createProject({ workspaceId, user, workspaceRole, payload,
     .populate('ownerId', 'name email')
     .lean();
 
-  return serializeProject(populated);
+  const serialized = serializeProject(populated);
+  emitToWorkspace(workspaceId, 'project:created', serialized);
+
+  return serialized;
 }
 
 export async function getProjectDetails({
@@ -428,7 +433,25 @@ export async function updateProject({
     .populate('ownerId', 'name email')
     .lean();
 
-  return serializeProject(populated);
+  const serialized = serializeProject(populated);
+
+  if (project.ownerId && project.ownerId.toString() !== user._id.toString()) {
+    await createNotification({
+      workspaceId,
+      recipientId: project.ownerId,
+      actorId: user._id,
+      type: 'project_updated',
+      title: `Project ${project.key} updated`,
+      message: `${user.name} updated "${project.name}"`,
+      entityType: 'project',
+      entityId: project._id,
+    });
+  }
+
+  emitToProject(project._id, 'project:updated', serialized);
+  emitToWorkspace(workspaceId, 'project:updated', serialized);
+
+  return serialized;
 }
 
 export async function archiveOrRestoreProject({
@@ -493,5 +516,23 @@ export async function archiveOrRestoreProject({
     .populate('ownerId', 'name email')
     .lean();
 
-  return serializeProject(populated);
+  const serialized = serializeProject(populated);
+
+  if (project.ownerId && project.ownerId.toString() !== user._id.toString()) {
+    await createNotification({
+      workspaceId,
+      recipientId: project.ownerId,
+      actorId: user._id,
+      type: 'project_updated',
+      title: `Project ${project.key} updated`,
+      message: `${user.name} updated "${project.name}"`,
+      entityType: 'project',
+      entityId: project._id,
+    });
+  }
+
+  emitToProject(project._id, 'project:updated', serialized);
+  emitToWorkspace(workspaceId, 'project:updated', serialized);
+
+  return serialized;
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  Bell,
   CalendarClock,
   CheckSquare,
   ChevronLeft,
@@ -24,6 +25,7 @@ import { Button } from '../components/ui/Button.jsx';
 import { ThemeSwitcher } from '../components/ui/ThemeSwitcher.jsx';
 import { UserAvatar } from '../components/ui/UserAvatar.jsx';
 import { WorkspaceSwitcher } from '../components/workspace/WorkspaceSwitcher.jsx';
+import { NotificationBell } from '../components/notifications/NotificationBell.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { useWorkspace } from '../hooks/useWorkspace.js';
@@ -62,6 +64,7 @@ export function AppShellLayout({
           { to: '/meetings', label: 'Meetings', icon: CalendarClock },
           { to: '/documents', label: 'Documents', icon: FileText },
           { to: '/code-activity', label: 'Code Activity', icon: GitPullRequest },
+          { to: '/notifications', label: 'Notifications', icon: Bell },
         ],
       },
       {
@@ -248,6 +251,7 @@ export function AppShellLayout({
 
           <div className="flex items-center gap-2">
             {headerActions}
+            <NotificationBell />
             <ThemeSwitcher />
           </div>
         </header>

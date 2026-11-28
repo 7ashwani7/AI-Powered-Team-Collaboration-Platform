@@ -9,6 +9,8 @@ import { buildProjectVisibilityFilter } from './dashboardService.js';
 import { assertProjectAccess, recalculateProjectProgress } from './projectService.js';
 import { recordActivity } from './activityService.js';
 import { recordAuditLog } from './auditService.js';
+import { createNotification } from './notificationService.js';
+import { emitToProject, emitToWorkspace } from '../sockets/socketServer.js';
 import {
   deleteStoredAttachment,
   resolveAttachmentPath,
@@ -298,7 +300,31 @@ export async function createTask({
     .populate('reporterId', 'name email')
     .lean();
 
-  return serializeTask(populated);
+  const serialized = serializeTask(populated);
+
+  await Promise.all(
+    (task.assignees || []).map((assigneeId) =>
+      createNotification({
+        workspaceId,
+        recipientId: assigneeId,
+        actorId: user._id,
+        type: 'task_assigned',
+        title: `Assigned to ${task.taskKey}`,
+        message: `${user.name} assigned you to "${task.title}"`,
+        entityType: 'task',
+        entityId: task._id,
+      })
+    )
+  );
+
+  emitToProject(project._id, 'task:created', serialized);
+  emitToWorkspace(workspaceId, 'task:created', {
+    id: serialized.id,
+    projectId: project._id.toString(),
+    taskKey: task.taskKey,
+  });
+
+  return serialized;
 }
 
 export async function getTaskDetails({
@@ -401,6 +427,7 @@ export async function updateTask({
     { requireWrite: true }
   );
 
+  const previousAssigneeIds = new Set((task.assignees || []).map((id) => id.toString()));
   const changes = [];
   let statusChanged = false;
 
@@ -484,7 +511,54 @@ export async function updateTask({
     .populate('reporterId', 'name email')
     .lean();
 
-  return serializeTask(populated);
+  const serialized = serializeTask(populated);
+
+  const currentAssigneeIds = (task.assignees || []).map((id) => id.toString());
+  const newlyAssigned = currentAssigneeIds.filter((id) => !previousAssigneeIds.has(id));
+  const notificationJobs = newlyAssigned.map((assigneeId) =>
+    createNotification({
+      workspaceId,
+      recipientId: assigneeId,
+      actorId: user._id,
+      type: 'task_assigned',
+      title: `Assigned to ${task.taskKey}`,
+      message: `${user.name} assigned you to "${task.title}"`,
+      entityType: 'task',
+      entityId: task._id,
+    })
+  );
+
+  if (statusChanged) {
+    for (const assigneeId of currentAssigneeIds) {
+      if (!newlyAssigned.includes(assigneeId)) {
+        notificationJobs.push(
+          createNotification({
+            workspaceId,
+            recipientId: assigneeId,
+            actorId: user._id,
+            type: 'task_updated',
+            title: `${task.taskKey} status updated`,
+            message: `${user.name} changed "${task.title}" to ${task.status.replace('_', ' ')}`,
+            entityType: 'task',
+            entityId: task._id,
+          })
+        );
+      }
+    }
+  }
+
+  if (notificationJobs.length > 0) {
+    await Promise.all(notificationJobs);
+  }
+
+  emitToProject(project._id, 'task:updated', serialized);
+  emitToWorkspace(workspaceId, 'task:updated', {
+    id: serialized.id,
+    projectId: project._id.toString(),
+    status: task.status,
+  });
+
+  return serialized;
 }
 
 export async function deleteTask({
@@ -803,7 +877,7 @@ export async function addTaskComment({
     .populate('authorId', 'name email avatarUrl')
     .lean();
 
-  return {
+  const serialized = {
     id: populated._id.toString(),
     body: populated.body,
     authorId: populated.authorId._id.toString(),
@@ -816,6 +890,32 @@ export async function addTaskComment({
     isEdited: populated.isEdited,
     createdAt: populated.createdAt,
   };
+
+  const uniqueMentions = [...new Set((payload.mentions || []).map((id) => String(id)))];
+  if (uniqueMentions.length > 0) {
+    await Promise.all(
+      uniqueMentions.map((mentionedUserId) =>
+        createNotification({
+          workspaceId,
+          recipientId: mentionedUserId,
+          actorId: user._id,
+          type: 'comment_mention',
+          title: `Mentioned on ${task.taskKey}`,
+          message: `${user.name} mentioned you in a comment on "${task.title}"`,
+          entityType: 'task',
+          entityId: task._id,
+        })
+      )
+    );
+  }
+
+  emitToProject(task.projectId, 'comment:created', {
+    taskId: task._id.toString(),
+    projectId: task.projectId.toString(),
+    comment: serialized,
+  });
+
+  return serialized;
 }
 
 export async function updateTaskComment({ workspaceId, taskId, commentId, user, body }) {

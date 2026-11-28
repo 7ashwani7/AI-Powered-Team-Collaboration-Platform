@@ -9,6 +9,7 @@ import taskRoutes from './taskRoutes.js';
 import meetingRoutes from './meetingRoutes.js';
 import documentRoutes from './documentRoutes.js';
 import githubRoutes from './githubRoutes.js';
+import notificationRoutes from './notificationRoutes.js';
 
 const router = Router();
 
@@ -22,5 +23,6 @@ router.use('/tasks', taskRoutes);
 router.use('/meetings', meetingRoutes);
 router.use('/', documentRoutes);
 router.use('/integrations/github', githubRoutes);
+router.use('/notifications', notificationRoutes);
 
 export default router;

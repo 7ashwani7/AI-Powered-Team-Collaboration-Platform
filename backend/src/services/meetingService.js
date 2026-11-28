@@ -9,6 +9,8 @@ import { assertProjectAccess } from './projectService.js';
 import { createTask } from './taskService.js';
 import { recordActivity } from './activityService.js';
 import { recordAuditLog } from './auditService.js';
+import { createNotification } from './notificationService.js';
+import { emitToWorkspace } from '../sockets/socketServer.js';
 
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -239,7 +241,28 @@ export async function createMeeting({
       ipAddress: meta.ipAddress,
       requestId: meta.requestId,
     }),
+    ...participants
+      .filter((p) => p.userId.toString() !== user._id.toString())
+      .map((p) =>
+        createNotification({
+          workspaceId,
+          recipientId: p.userId,
+          actorId: user._id,
+          type: 'meeting_invite',
+          title: `Meeting invite: ${meeting.title}`,
+          message: `${user.name} invited you to "${meeting.title}"`,
+          entityType: 'meeting',
+          entityId: meeting._id,
+        })
+      ),
   ]);
+
+  emitToWorkspace(workspaceId, 'meeting:updated', {
+    id: meeting._id.toString(),
+    title: meeting.title,
+    scheduledAt: meeting.scheduledAt,
+    status: meeting.status,
+  });
 
   const populated = await Meeting.findById(meeting._id)
     .populate('organizerId', 'name email')

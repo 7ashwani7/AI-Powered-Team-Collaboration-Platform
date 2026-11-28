@@ -79,6 +79,11 @@ const DocumentDetailPage = lazy(() =>
 const CodeActivityPage = lazy(() =>
   import('../pages/github/CodeActivityPage.jsx').then((m) => ({ default: m.CodeActivityPage }))
 );
+const NotificationsPage = lazy(() =>
+  import('../pages/notifications/NotificationsPage.jsx').then((m) => ({
+    default: m.NotificationsPage,
+  }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -125,6 +130,7 @@ export function AppRoutes() {
                 <Route path="/documents" element={<DocumentsPage />} />
                 <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
                 <Route path="/code-activity" element={<CodeActivityPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />
                 <Route path="/settings/security" element={<SecuritySettingsPage />} />
                 <Route path="/design-system" element={<DesignSystemPage />} />

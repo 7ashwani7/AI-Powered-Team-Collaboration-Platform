@@ -18,6 +18,7 @@ import { buildProjectVisibilityFilter } from '../../services/dashboardService.js
 import { assertProjectAccess } from '../../services/projectService.js';
 import { recordActivity } from '../../services/activityService.js';
 import { recordAuditLog } from '../../services/auditService.js';
+import { emitToProject } from '../../sockets/socketServer.js';
 import { GitHubAuthRevokedError, githubAdapter } from './githubAdapter.js';
 
 const TASK_KEY_REGEX = /\b([A-Z][A-Z0-9]{1,9}-\d+)\b/g;
@@ -461,6 +462,12 @@ export async function syncRepositoryActivity({ workspaceId, user, fullName }) {
       summary: `${user.name} synchronized ${syncedCount} GitHub events from ${fullName}`,
     });
 
+    emitToProject(repoLink.projectId, 'github:activity', {
+      projectId: repoLink.projectId.toString(),
+      repoFullName: fullName,
+      syncedCount,
+    });
+
     return { syncedCount, repoFullName: fullName };
   } catch (error) {
     if (error instanceof GitHubAuthRevokedError) {
@@ -627,6 +634,13 @@ export async function processGitHubWebhook({
         entityId: repoLink.projectId,
         action: `github.webhook_${eventHeader}`,
         summary: `GitHub ${eventHeader} event received on ${repoFullName}`,
+      });
+
+      emitToProject(repoLink.projectId, 'github:activity', {
+        projectId: repoLink.projectId.toString(),
+        repoFullName,
+        event: eventHeader,
+        processedEvents,
       });
     }
   }
