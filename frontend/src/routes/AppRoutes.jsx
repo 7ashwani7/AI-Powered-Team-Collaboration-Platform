@@ -64,6 +64,12 @@ const ProjectDetailPage = lazy(() =>
 const TasksWorkspacePage = lazy(() =>
   import('../pages/tasks/TasksWorkspacePage.jsx').then((m) => ({ default: m.TasksWorkspacePage }))
 );
+const MeetingsPage = lazy(() =>
+  import('../pages/meetings/MeetingsPage.jsx').then((m) => ({ default: m.MeetingsPage }))
+);
+const MeetingDetailPage = lazy(() =>
+  import('../pages/meetings/MeetingDetailPage.jsx').then((m) => ({ default: m.MeetingDetailPage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -105,6 +111,8 @@ export function AppRoutes() {
                 <Route path="/projects" element={<ProjectsListPage />} />
                 <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
                 <Route path="/tasks" element={<TasksWorkspacePage />} />
+                <Route path="/meetings" element={<MeetingsPage />} />
+                <Route path="/meetings/:meetingId" element={<MeetingDetailPage />} />
                 <Route path="/settings/workspace" element={<WorkspaceSettingsPage />} />
                 <Route path="/settings/security" element={<SecuritySettingsPage />} />
                 <Route path="/design-system" element={<DesignSystemPage />} />

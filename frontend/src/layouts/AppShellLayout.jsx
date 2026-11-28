@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  CalendarClock,
   CheckSquare,
   ChevronLeft,
   ChevronRight,
@@ -56,6 +57,7 @@ export function AppShellLayout({
           { to: '/teams', label: 'Teams', icon: Users },
           { to: '/projects', label: 'Projects', icon: FolderKanban },
           { to: '/tasks', label: 'Tasks', icon: CheckSquare },
+          { to: '/meetings', label: 'Meetings', icon: CalendarClock },
         ],
       },
       {
